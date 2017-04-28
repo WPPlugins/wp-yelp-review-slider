@@ -4,15 +4,15 @@ Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
 Tested up to: 4.7
-Stable tag: 1.0
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Allows you to easily display your Yelp business reviews in your Posts, Pages, and Widget areas.
+Brand new plugin! Allows you to easily display your Yelp business reviews in your Posts, Pages, and Widget areas.
 
 == Description ==
 
-A great way to increase SEO! You work hard for your 5 star Yelp reviews, now you can easily display them on your WordPress site!
+A great way to increase SEO while building user confidence! You work hard for your 5 star Yelp reviews, now you can easily display them on your WordPress site!
 
 Feature List:
 
@@ -21,17 +21,17 @@ Feature List:
 * Create multiple templates to use on your Posts, Pages, & Widget areas.
 * Display them using a shortcode, template function, or use our widget.
 * Template display options like: show/hide star rating, show/hide date, border radius, background and text colors.
-* Choose how many reviews to display per a row and even have multiple rows.
+* Choose how many Yelp reviews to display per a row and even have multiple rows.
 * Sort them by date or show them randomly.
 * Use custom CSS if you like.
-* Hide the reviews with no text.
+* Hide the Yelp reviews with no text.
 
 
 
 [Upgrade to Pro for More Features:](http://ljapps.com/wp-review-slider-pro/)
 
 * Customer support via email and a forum.
-* Download your Facebook Page reviews as well.
+* Download your Facebook Page and Google reviews as well.
 * Hide certain reviews from displaying.
 * Manually add reviews to your database.
 * Download all your reviews in CSV format to your computer.
@@ -56,7 +56,7 @@ Feature List:
 
 = How do I request a new feature? =
 
-We are happy to add new features to the Pro Version of this plugin. First upgrade, then contact support.
+We are always looking for features to add. Just post on the support forum or contact us on the bottom of this [page.](http://ljapps.com/wp-review-slider-pro/)
 
 
 == Screenshots ==
@@ -68,6 +68,9 @@ We are happy to add new features to the Pro Version of this plugin. First upgrad
 5. Create as many templates as you like.
 
 == Changelog ==
+
+= 1.0 =
+* Small bug fixes.
 
 = 1.0 =
 * First Version
