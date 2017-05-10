@@ -735,7 +735,8 @@ class WP_Yelp_Review_Admin {
 				$n=1;
 				foreach ($yelpurl as $urlvalue) {
 					// Create DOM from URL or file
-					$html = file_get_html($urlvalue);
+					//$html = file_get_html($urlvalue);
+					$html = str_get_html(file_get_contents($urlvalue));
 					
 					//find yelp business name and add to db under pagename
 					$pagename = $html->find('.biz-page-title', 0)->plaintext;
