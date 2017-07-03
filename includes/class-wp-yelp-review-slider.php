@@ -69,7 +69,7 @@ class WP_Yelp_Review {
 	public function __construct() {
 
 		$this->_token = 'wp-yelp-review-slider';
-		$this->version = '1.4';
+		$this->version = '1.5';
 		//using this for development
 		//$this->version = time();
 
