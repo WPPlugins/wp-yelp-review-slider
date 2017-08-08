@@ -56,7 +56,7 @@ for ($x = 0; $x < count($rowarray); $x++) {
 		
 		$reviewtext = "";
 		if($review->review_text !=""){
-			$reviewtext = $review->review_text;
+			$reviewtext = nl2br($review->review_text);
 		}
 		//if read more is turned on then divide then add read more span links
 		if(	$currentform[0]->read_more=="yes"){
