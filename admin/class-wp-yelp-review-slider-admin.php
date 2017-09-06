@@ -828,15 +828,25 @@ class WP_Yelp_Review_Admin {
 					//sleep for random 2 seconds
 					sleep(rand(0,2));
 					$n++;
+					
+					// clean up memory
+					if (!empty($html)) {
+						$html->clear();
+						unset($html);
+					}
 				}
 				 
-				//var_dump($reviews);
-				// clean up memory
-				$html->clear();
-				unset($html);
+
+					// clean up memory
+					if (!empty($html)) {
+						$html->clear();
+						unset($html);
+					}
 				
 				//go ahead and delete first
+				if(count($reviews>0)){
 				$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
+				}
 				
 				//add all new yelp reviews to db
 				foreach ( $reviews as $stat ){

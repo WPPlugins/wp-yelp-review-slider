@@ -313,13 +313,14 @@
 			if($currentform[0]->sliderdelay!="" && intval($currentform[0]->sliderdelay)>0){
 				$delay = intval($currentform[0]->sliderdelay)*1000;
 			} else {
-				$delay = "3000";
+				$delay = "5000";
 			}
-			if($currentform[0]->sliderheight!="" && $currentform[0]->sliderheight=='yes'){
+			
+			//if($currentform[0]->sliderheight=="" || $currentform[0]->sliderheight!='yes'){
+			//	$animateHeight = 'false';
+			//} else {
 				$animateHeight = 'true';
-			} else {
-				$animateHeight = 'false';
-			}
+			//}
 			
 				echo '</ul></div>';
 				echo "<script type='text/javascript' defer>

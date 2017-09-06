@@ -272,11 +272,11 @@
 			} else {
 				$delay = "3000";
 			}
-			if($currentform[0]->sliderheight=='no'){
-				$animateHeight = 'false';
-			} else {
+			//if($currentform[0]->sliderheight=='no'){
+			//	$animateHeight = 'false';
+			//} else {
 				$animateHeight = 'true';
-			}
+			//}
 		
 				echo '</ul></div>';
 				echo "<script type='text/javascript' defer>
