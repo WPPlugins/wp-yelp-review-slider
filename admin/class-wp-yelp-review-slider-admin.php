@@ -713,6 +713,10 @@ class WP_Yelp_Review_Admin {
 	 * @return  void
 	 */	
 	public function wpyelp_download_yelp_master() {
+		//make sure file get contents is turned on for this host
+		if (ini_get('allow_url_fopen') == 1) {
+	
+					
 			global $wpdb;
 			$table_name = $wpdb->prefix . 'wpyelp_reviews';
 			$options = get_option('wpyelp_yelp_settings');
@@ -736,7 +740,10 @@ class WP_Yelp_Review_Admin {
 				foreach ($yelpurl as $urlvalue) {
 					// Create DOM from URL or file
 					//$html = file_get_html($urlvalue);
-					$html = str_get_html(file_get_contents($urlvalue));
+					
+				
+					$fileurlcontents=file_get_contents($urlvalue);
+					$html = str_get_html($fileurlcontents);
 					
 					//find yelp business name and add to db under pagename
 					$pagename = $html->find('.biz-page-title', 0)->plaintext;
@@ -854,13 +861,13 @@ class WP_Yelp_Review_Admin {
 				}
 				//reviews added to db
 				if($insertnum){
-					$errormsg = 'Yelp reviews downloaded.';
+					$errormsg = $errormsg . ' Yelp reviews downloaded.';
 					$this->errormsg = $errormsg;
 				}
 				
 			  }
 			} else {
-				$errormsg = 'Please enter a valid URL.';
+				$errormsg = $errormsg . ' Please enter a valid URL.';
 				$this->errormsg = $errormsg;
 			}
 			
@@ -868,6 +875,12 @@ class WP_Yelp_Review_Admin {
 				$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
 				//cancel wp cron job
 			}
+			
+	} else {
+			$errormsg = $errormsg . ' <p style="color: #A00;">fopen is not allowed on this host. Please ask your hosting provided to turn it on.</p>';
+			$this->errormsg = $errormsg;
+		}
+	
 	
 	}
     
