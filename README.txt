@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
 Tested up to: 4.8
-Stable tag: 2.0
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,7 @@ Feature List:
 * Only display reviews of a certain type (Facebook, Yelp, manually input).
 * Specify which Facebook page to display reviews from per a template.
 * Individually choose which reviews you want to display per a template.
+* Display a summary of your review ratings in a Google Search Result. You can automatically create the correct review snippet markup!
 * Access to all new features we add in the future!
 
 == Installation ==
@@ -68,6 +69,9 @@ We are always looking for features to add. Just post on the support forum or con
 5. Create as many templates as you like.
 
 == Changelog ==
+
+= 2.1 =
+* Small bug fix.
 
 = 2.0 =
 * Small bug fix. PHP memory problem.
