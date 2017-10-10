@@ -83,7 +83,7 @@ class WP_Yelp_Review_Admin {
 			wp_enqueue_style( $this->_token."_wpyelp_w3", plugin_dir_url( __FILE__ ) . 'css/wpyelp_w3.css', array(), $this->version, 'all' );
 			}
 			//load template styles for wp_yelp-templates_posts page
-			if($_GET['page']=="wp_yelp-templates_posts"){
+			if($_GET['page']=="wp_yelp-templates_posts"|| $_GET['page']=="wp_yelp-get_pro"){
 				//enque template styles for preview
 				wp_enqueue_style( $this->_token."_style1", plugin_dir_url(dirname(__FILE__)) . 'public/css/wprev-public_template1.css', array(), $this->version, 'all' );
 			}
@@ -276,7 +276,7 @@ class WP_Yelp_Review_Admin {
 	public function wpyelp_yelp_section_developers_cb($args)
 	{
 		//echos out at top of section
-		echo "<p>Use this page to download your Yelp business reviews and save them in your Wordpress database. They will show up on the Review List page once downloaded. There are a couple of rules that Yelp has for their reviews.</p>
+		echo "<p>Use this page to download your Yelp business reviews (Pro Version allows for multiple Yelp businesses) and save them in your Wordpress database. They will show up on the Review List page once downloaded. There are a couple of rules that Yelp has for their reviews.</p>
 		<ul>
 			<li> - Yelp reviews can only be cached for 24 hours. So your newest reviews (up to 80) will be automatically downloaded and updated every 24 hours. </li>
 			<li> - They must contain a link to your Yelp business page and display the Yelp logo and review stars. We do handle this in our templates for you.</li>
