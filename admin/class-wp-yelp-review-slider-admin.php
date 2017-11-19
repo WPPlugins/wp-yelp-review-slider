@@ -160,7 +160,7 @@ class WP_Yelp_Review_Admin {
 				//add color picker here
 				wp_enqueue_style( 'wp-color-picker' );
 				//enque alpha color add-on wpyelp-wp-color-picker-alpha.js
-				wp_enqueue_script( 'wp-color-picker-alpha', plugin_dir_url( __FILE__ ) . 'js/wpyelp-wp-color-picker-alpha.js', array( 'wp-color-picker' ), '1.2.2', false );
+				wp_enqueue_script( 'wp-color-picker-alpha', plugin_dir_url( __FILE__ ) . 'js/wpyelp-wp-color-picker-alpha.js', array( 'wp-color-picker' ), '2.1.2', false );
 
 			}
 		}
