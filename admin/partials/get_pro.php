@@ -25,6 +25,7 @@ include("tabmenu.php");
 <div class="wpfbr_margin10">
 
 <h1>Get the Pro Version of this plugin and unlock these great features!</h1>
+<a href="https://ljapps.com/wp-review-slider-pro/" class="btn_green dashicons-before dashicons-external"><?php _e('Get Pro Version Here!', 'wp-fb-reviews'); ?></a>
 
 <ul style="
     list-style-type: circle;
@@ -71,7 +72,7 @@ include("tabmenu.php");
 							  </div>
 						  </div>
 					</div>
-<a href="http://ljapps.com/wp-review-slider-pro/" class="btn_green dashicons-before dashicons-external"><?php _e('Get Pro Version Here!', 'wp-fb-reviews'); ?></a>
+<a href="https://ljapps.com/wp-review-slider-pro/" class="btn_green dashicons-before dashicons-external"><?php _e('Get Pro Version Here!', 'wp-fb-reviews'); ?></a>
 </div>
 
 </div>
