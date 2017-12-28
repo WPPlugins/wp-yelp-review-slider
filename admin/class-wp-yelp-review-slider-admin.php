@@ -280,7 +280,9 @@ class WP_Yelp_Review_Admin {
 		<ul>
 			<li> - Yelp reviews can only be cached for 24 hours. So your newest reviews (up to 80) will be automatically downloaded and updated every 24 hours. </li>
 			<li> - They must contain a link to your Yelp business page and display the Yelp logo and review stars. We do handle this in our templates for you.</li>
-		</ul>";
+		</ul>
+		</br>
+		(The Pro Version allows you to grab reviews from up to 4 different businesses.)";
 	}
 	
 	//==== field cb =====

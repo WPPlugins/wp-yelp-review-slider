@@ -72,7 +72,13 @@ include("tabmenu.php");
 							  </div>
 						  </div>
 					</div>
-<a href="https://ljapps.com/wp-review-slider-pro/" class="btn_green dashicons-before dashicons-external"><?php _e('Get Pro Version Here!', 'wp-fb-reviews'); ?></a>
+	<div>				
+	<a href="https://ljapps.com/feedback-for-wp-review-slider-pro/" target="_blank">Read More Feedback</a>
+	</div>		
+	</br>
+	<div>	
+	<a href="https://ljapps.com/wp-review-slider-pro/" class="btn_green dashicons-before dashicons-external" target="_blank"><?php _e('Get Pro Version Here!', 'wp-fb-reviews'); ?></a>
+	</div>
 </div>
 
 </div>
