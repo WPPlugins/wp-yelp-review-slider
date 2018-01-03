@@ -707,6 +707,18 @@ class WP_Yelp_Review_Admin {
       }
     }
 	
+	//for using curl instead of fopen
+	private function file_get_contents_curl($url) {
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_AUTOREFERER, TRUE);
+		curl_setopt($ch, CURLOPT_HEADER, 0);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		curl_setopt($ch, CURLOPT_URL, $url);
+		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, TRUE);       
+		$data = curl_exec($ch);
+		curl_close($ch);
+		return $data;
+	}
 	
 	/**
 	 * download yelp reviews
@@ -716,9 +728,9 @@ class WP_Yelp_Review_Admin {
 	 */	
 	public function wpyelp_download_yelp_master() {
 		//make sure file get contents is turned on for this host
-		if (ini_get('allow_url_fopen') == 1) {
-	
-					
+		//if (ini_get('allow_url_fopen') == 1) {
+		$errormsg='';
+		$insertnum='';
 			global $wpdb;
 			$table_name = $wpdb->prefix . 'wpyelp_reviews';
 			$options = get_option('wpyelp_yelp_settings');
@@ -743,8 +755,18 @@ class WP_Yelp_Review_Admin {
 					// Create DOM from URL or file
 					//$html = file_get_html($urlvalue);
 					
-				
-					$fileurlcontents=file_get_contents($urlvalue);
+				// Create DOM from URL or file
+					if (ini_get('allow_url_fopen') == true) {
+						$fileurlcontents=file_get_contents($urlvalue);
+					} else if (function_exists('curl_init')) {
+						$fileurlcontents=$this->file_get_contents_curl($urlvalue);
+					} else {
+						$fileurlcontents='<html><body>fopen is not allowed on this host.</body></html>';
+						$errormsg = $errormsg . ' <p style="color: #A00;">fopen is not allowed on this host and cURL did not work either. Please ask your hosting provided to turn fopen on or fix cURL.</p>';
+						$this->errormsg = $errormsg;
+						break;
+					}
+					
 					$html = str_get_html($fileurlcontents);
 					
 					//find yelp business name and add to db under pagename
@@ -878,10 +900,10 @@ class WP_Yelp_Review_Admin {
 				//cancel wp cron job
 			}
 			
-	} else {
-			$errormsg = $errormsg . ' <p style="color: #A00;">fopen is not allowed on this host. Please ask your hosting provided to turn it on.</p>';
-			$this->errormsg = $errormsg;
-		}
+	//} else {
+	//		$errormsg = $errormsg . ' <p style="color: #A00;">fopen is not allowed on this host. Please ask your hosting provided to turn it on.</p>';
+	//		$this->errormsg = $errormsg;
+	//	}
 	
 	
 	}
