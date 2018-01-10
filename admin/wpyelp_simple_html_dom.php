@@ -42,40 +42,40 @@
  * All of the Defines for the classes below.
  * @author S.C. Chen <me578022@gmail.com>
  */
-define('HDOM_TYPE_ELEMENT', 1);
-define('HDOM_TYPE_COMMENT', 2);
-define('HDOM_TYPE_TEXT',    3);
-define('HDOM_TYPE_ENDTAG',  4);
-define('HDOM_TYPE_ROOT',    5);
-define('HDOM_TYPE_UNKNOWN', 6);
-define('HDOM_QUOTE_DOUBLE', 0);
-define('HDOM_QUOTE_SINGLE', 1);
-define('HDOM_QUOTE_NO',     3);
-define('HDOM_INFO_BEGIN',   0);
-define('HDOM_INFO_END',     1);
-define('HDOM_INFO_QUOTE',   2);
-define('HDOM_INFO_SPACE',   3);
-define('HDOM_INFO_TEXT',    4);
-define('HDOM_INFO_INNER',   5);
-define('HDOM_INFO_OUTER',   6);
-define('HDOM_INFO_ENDSPACE',7);
-define('DEFAULT_TARGET_CHARSET', 'UTF-8');
-define('DEFAULT_BR_TEXT', "\r\n");
-define('DEFAULT_SPAN_TEXT', " ");
-define('MAX_FILE_SIZE', 600000);
+define('WPYELP_HDOM_TYPE_ELEMENT', 1);
+define('WPYELP_HDOM_TYPE_COMMENT', 2);
+define('WPYELP_HDOM_TYPE_TEXT',    3);
+define('WPYELP_HDOM_TYPE_ENDTAG',  4);
+define('WPYELP_HDOM_TYPE_ROOT',    5);
+define('WPYELP_HDOM_TYPE_UNKNOWN', 6);
+define('WPYELP_HDOM_QUOTE_DOUBLE', 0);
+define('WPYELP_HDOM_QUOTE_SINGLE', 1);
+define('WPYELP_HDOM_QUOTE_NO',     3);
+define('WPYELP_HDOM_INFO_BEGIN',   0);
+define('WPYELP_HDOM_INFO_END',     1);
+define('WPYELP_HDOM_INFO_QUOTE',   2);
+define('WPYELP_HDOM_INFO_SPACE',   3);
+define('WPYELP_HDOM_INFO_TEXT',    4);
+define('WPYELP_HDOM_INFO_INNER',   5);
+define('WPYELP_HDOM_INFO_OUTER',   6);
+define('WPYELP_HDOM_INFO_ENDSPACE',7);
+define('WPYELP_DEFAULT_TARGET_CHARSET', 'UTF-8');
+define('WPYELP_DEFAULT_BR_TEXT', "\r\n");
+define('WPYELP_DEFAULT_SPAN_TEXT', " ");
+define('WPYELP_MAX_FILE_SIZE', 600000);
 // helper functions
 // -----------------------------------------------------------------------------
 // get html dom from file
 // $maxlen is defined in the code as PHP_STREAM_COPY_ALL which is defined as -1.
-function file_get_html($url, $use_include_path = false, $context=null, $offset = -1, $maxLen=-1, $lowercase = true, $forceTagsClosed=true, $target_charset = DEFAULT_TARGET_CHARSET, $stripRN=true, $defaultBRText=DEFAULT_BR_TEXT, $defaultSpanText=DEFAULT_SPAN_TEXT)
+function wpyelp_file_get_html($url, $use_include_path = false, $context=null, $offset = -1, $maxLen=-1, $lowercase = true, $forceTagsClosed=true, $target_charset = WPYELP_DEFAULT_TARGET_CHARSET, $stripRN=true, $defaultBRText=WPYELP_DEFAULT_BR_TEXT, $defaultSpanText=WPYELP_DEFAULT_SPAN_TEXT)
 {
     // We DO force the tags to be terminated.
-    $dom = new simple_html_dom(null, $lowercase, $forceTagsClosed, $target_charset, $stripRN, $defaultBRText, $defaultSpanText);
+    $dom = new wpyelp_simple_html_dom(null, $lowercase, $forceTagsClosed, $target_charset, $stripRN, $defaultBRText, $defaultSpanText);
     // For sourceforge users: uncomment the next line and comment the retreive_url_contents line 2 lines down if it is not already done.
     $contents = file_get_contents($url, $use_include_path, $context, $offset);
     // Paperg - use our own mechanism for getting the contents as we want to control the timeout.
     //$contents = retrieve_url_contents($url);
-    if (empty($contents) || strlen($contents) > MAX_FILE_SIZE)
+    if (empty($contents) || strlen($contents) > WPYELP_MAX_FILE_SIZE)
     {
         return false;
     }
@@ -85,10 +85,10 @@ function file_get_html($url, $use_include_path = false, $context=null, $offset =
 }
 
 // get html dom from string
-function str_get_html($str, $lowercase=true, $forceTagsClosed=true, $target_charset = DEFAULT_TARGET_CHARSET, $stripRN=true, $defaultBRText=DEFAULT_BR_TEXT, $defaultSpanText=DEFAULT_SPAN_TEXT)
+function wpyelp_str_get_html($str, $lowercase=true, $forceTagsClosed=true, $target_charset = WPYELP_DEFAULT_TARGET_CHARSET, $stripRN=true, $defaultBRText=WPYELP_DEFAULT_BR_TEXT, $defaultSpanText=WPYELP_DEFAULT_SPAN_TEXT)
 {
-    $dom = new simple_html_dom(null, $lowercase, $forceTagsClosed, $target_charset, $stripRN, $defaultBRText, $defaultSpanText);
-    if (empty($str) || strlen($str) > MAX_FILE_SIZE)
+    $dom = new wpyelp_simple_html_dom(null, $lowercase, $forceTagsClosed, $target_charset, $stripRN, $defaultBRText, $defaultSpanText);
+    if (empty($str) || strlen($str) > WPYELP_MAX_FILE_SIZE)
     {
         $dom->clear();
         return false;
@@ -98,7 +98,7 @@ function str_get_html($str, $lowercase=true, $forceTagsClosed=true, $target_char
 }
 
 // dump html dom tree
-function dump_html_tree($node, $show_attr=true, $deep=0)
+function wpyelp_dump_html_tree($node, $show_attr=true, $deep=0)
 {
     $node->dump($node);
 }
@@ -111,15 +111,15 @@ function dump_html_tree($node, $show_attr=true, $deep=0)
  *
  * @package PlaceLocalInclude
  */
-class simple_html_dom_node
+class wpyelp_simple_html_dom_node
 {
-    public $nodetype = HDOM_TYPE_TEXT;
+    public $nodetype = WPYELP_HDOM_TYPE_TEXT;
     public $tag = 'text';
     public $attr = array();
     public $children = array();
     public $nodes = array();
     public $parent = null;
-    // The "info" array - see HDOM_INFO_... for what each element contains.
+    // The "info" array - see WPYELP_HDOM_INFO_... for what each element contains.
     public $_ = array();
     public $tag_start = 0;
     private $dom = null;
@@ -213,10 +213,10 @@ class simple_html_dom_node
             $string .= " text: (" . $this->text . ")";
         }
 
-        $string .= " HDOM_INNER_INFO: '";
-        if (isset($node->_[HDOM_INFO_INNER]))
+        $string .= " WPYELP_HDOM_INNER_INFO: '";
+        if (isset($node->_[WPYELP_HDOM_INFO_INNER]))
         {
-            $string .= $node->_[HDOM_INFO_INNER] . "'";
+            $string .= $node->_[WPYELP_HDOM_INFO_INNER] . "'";
         }
         else
         {
@@ -350,8 +350,8 @@ class simple_html_dom_node
     // get dom node's inner html
     function innertext()
     {
-        if (isset($this->_[HDOM_INFO_INNER])) return $this->_[HDOM_INFO_INNER];
-        if (isset($this->_[HDOM_INFO_TEXT])) return $this->dom->restore_noise($this->_[HDOM_INFO_TEXT]);
+        if (isset($this->_[WPYELP_HDOM_INFO_INNER])) return $this->_[WPYELP_HDOM_INFO_INNER];
+        if (isset($this->_[WPYELP_HDOM_INFO_TEXT])) return $this->dom->restore_noise($this->_[WPYELP_HDOM_INFO_TEXT]);
 
         $ret = '';
         foreach ($this->nodes as $n)
@@ -384,24 +384,24 @@ class simple_html_dom_node
             call_user_func_array($this->dom->callback, array($this));
         }
 
-        if (isset($this->_[HDOM_INFO_OUTER])) return $this->_[HDOM_INFO_OUTER];
-        if (isset($this->_[HDOM_INFO_TEXT])) return $this->dom->restore_noise($this->_[HDOM_INFO_TEXT]);
+        if (isset($this->_[WPYELP_HDOM_INFO_OUTER])) return $this->_[WPYELP_HDOM_INFO_OUTER];
+        if (isset($this->_[WPYELP_HDOM_INFO_TEXT])) return $this->dom->restore_noise($this->_[WPYELP_HDOM_INFO_TEXT]);
 
         // render begin tag
-        if ($this->dom && $this->dom->nodes[$this->_[HDOM_INFO_BEGIN]])
+        if ($this->dom && $this->dom->nodes[$this->_[WPYELP_HDOM_INFO_BEGIN]])
         {
-            $ret = $this->dom->nodes[$this->_[HDOM_INFO_BEGIN]]->makeup();
+            $ret = $this->dom->nodes[$this->_[WPYELP_HDOM_INFO_BEGIN]]->makeup();
         } else {
             $ret = "";
         }
 
         // render inner text
-        if (isset($this->_[HDOM_INFO_INNER]))
+        if (isset($this->_[WPYELP_HDOM_INFO_INNER]))
         {
-            // If it's a br tag...  don't return the HDOM_INNER_INFO that we may or may not have added.
+            // If it's a br tag...  don't return the WPYELP_HDOM_INNER_INFO that we may or may not have added.
             if ($this->tag != "br")
             {
-                $ret .= $this->_[HDOM_INFO_INNER];
+                $ret .= $this->_[WPYELP_HDOM_INFO_INNER];
             }
         } else {
             if ($this->nodes)
@@ -414,7 +414,7 @@ class simple_html_dom_node
         }
 
         // render end tag
-        if (isset($this->_[HDOM_INFO_END]) && $this->_[HDOM_INFO_END]!=0)
+        if (isset($this->_[WPYELP_HDOM_INFO_END]) && $this->_[WPYELP_HDOM_INFO_END]!=0)
             $ret .= '</'.$this->tag.'>';
         return $ret;
     }
@@ -422,18 +422,18 @@ class simple_html_dom_node
     // get dom node's plain text
     function text()
     {
-        if (isset($this->_[HDOM_INFO_INNER])) return $this->_[HDOM_INFO_INNER];
+        if (isset($this->_[WPYELP_HDOM_INFO_INNER])) return $this->_[WPYELP_HDOM_INFO_INNER];
         switch ($this->nodetype)
         {
-            case HDOM_TYPE_TEXT: return $this->dom->restore_noise($this->_[HDOM_INFO_TEXT]);
-            case HDOM_TYPE_COMMENT: return '';
-            case HDOM_TYPE_UNKNOWN: return '';
+            case WPYELP_HDOM_TYPE_TEXT: return $this->dom->restore_noise($this->_[WPYELP_HDOM_INFO_TEXT]);
+            case WPYELP_HDOM_TYPE_COMMENT: return '';
+            case WPYELP_HDOM_TYPE_UNKNOWN: return '';
         }
         if (strcasecmp($this->tag, 'script')===0) return '';
         if (strcasecmp($this->tag, 'style')===0) return '';
 
         $ret = '';
-        // In rare cases, (always node type 1 or HDOM_TYPE_ELEMENT - observed for some span tags, and some p tags) $this->nodes is set to NULL.
+        // In rare cases, (always node type 1 or WPYELP_HDOM_TYPE_ELEMENT - observed for some span tags, and some p tags) $this->nodes is set to NULL.
         // NOTE: This indicates that there is a problem where it's set to NULL without a clear happening.
         // WHY is this happening?
         if (!is_null($this->nodes))
@@ -446,7 +446,7 @@ class simple_html_dom_node
             // If this node is a span... add a space at the end of it so multiple spans don't run into each other.  This is plaintext after all.
             if ($this->tag == "span")
             {
-                $ret .= $this->dom->default_span_text;
+                $ret .= $this->dom->WPYELP_DEFAULT_span_text;
             }
 
 
@@ -466,7 +466,7 @@ class simple_html_dom_node
     function makeup()
     {
         // text, comment, unknown
-        if (isset($this->_[HDOM_INFO_TEXT])) return $this->dom->restore_noise($this->_[HDOM_INFO_TEXT]);
+        if (isset($this->_[WPYELP_HDOM_INFO_TEXT])) return $this->dom->restore_noise($this->_[WPYELP_HDOM_INFO_TEXT]);
 
         $ret = '<'.$this->tag;
         $i = -1;
@@ -479,22 +479,22 @@ class simple_html_dom_node
             if ($val===null || $val===false)
                 continue;
 
-            $ret .= $this->_[HDOM_INFO_SPACE][$i][0];
+            $ret .= $this->_[WPYELP_HDOM_INFO_SPACE][$i][0];
             //no value attr: nowrap, checked selected...
             if ($val===true)
                 $ret .= $key;
             else {
-                switch ($this->_[HDOM_INFO_QUOTE][$i])
+                switch ($this->_[WPYELP_HDOM_INFO_QUOTE][$i])
                 {
-                    case HDOM_QUOTE_DOUBLE: $quote = '"'; break;
-                    case HDOM_QUOTE_SINGLE: $quote = '\''; break;
+                    case WPYELP_HDOM_QUOTE_DOUBLE: $quote = '"'; break;
+                    case WPYELP_HDOM_QUOTE_SINGLE: $quote = '\''; break;
                     default: $quote = '';
                 }
-                $ret .= $key.$this->_[HDOM_INFO_SPACE][$i][1].'='.$this->_[HDOM_INFO_SPACE][$i][2].$quote.$val.$quote;
+                $ret .= $key.$this->_[WPYELP_HDOM_INFO_SPACE][$i][1].'='.$this->_[WPYELP_HDOM_INFO_SPACE][$i][2].$quote.$val.$quote;
             }
         }
         $ret = $this->dom->restore_noise($ret);
-        return $ret . $this->_[HDOM_INFO_ENDSPACE] . '>';
+        return $ret . $this->_[WPYELP_HDOM_INFO_ENDSPACE] . '>';
     }
 
     // find elements by css selector
@@ -511,9 +511,9 @@ class simple_html_dom_node
             // The change on the below line was documented on the sourceforge code tracker id 2788009
             // used to be: if (($levle=count($selectors[0]))===0) return array();
             if (($levle=count($selectors[$c]))===0) return array();
-            if (!isset($this->_[HDOM_INFO_BEGIN])) return array();
+            if (!isset($this->_[WPYELP_HDOM_INFO_BEGIN])) return array();
 
-            $head = array($this->_[HDOM_INFO_BEGIN]=>1);
+            $head = array($this->_[WPYELP_HDOM_INFO_BEGIN]=>1);
 
             // handle descendant selectors, no recursive!
             for ($l=0; $l<$levle; ++$l)
@@ -565,7 +565,7 @@ class simple_html_dom_node
             {
                 if ($tag==='*' || $tag===$c->tag) {
                     if (++$count==$key) {
-                        $ret[$c->_[HDOM_INFO_BEGIN]] = 1;
+                        $ret[$c->_[WPYELP_HDOM_INFO_BEGIN]] = 1;
                         return;
                     }
                 }
@@ -573,17 +573,17 @@ class simple_html_dom_node
             return;
         }
 
-        $end = (!empty($this->_[HDOM_INFO_END])) ? $this->_[HDOM_INFO_END] : 0;
+        $end = (!empty($this->_[WPYELP_HDOM_INFO_END])) ? $this->_[WPYELP_HDOM_INFO_END] : 0;
         if ($end==0) {
             $parent = $this->parent;
-            while (!isset($parent->_[HDOM_INFO_END]) && $parent!==null) {
+            while (!isset($parent->_[WPYELP_HDOM_INFO_END]) && $parent!==null) {
                 $end -= 1;
                 $parent = $parent->parent;
             }
-            $end += $parent->_[HDOM_INFO_END];
+            $end += $parent->_[WPYELP_HDOM_INFO_END];
         }
 
-        for ($i=$this->_[HDOM_INFO_BEGIN]+1; $i<$end; ++$i) {
+        for ($i=$this->_[WPYELP_HDOM_INFO_BEGIN]+1; $i<$end; ++$i) {
             $node = $this->dom->nodes[$i];
 
             $pass = true;
@@ -733,14 +733,14 @@ class simple_html_dom_node
 
     function __set($name, $value) {
         switch ($name) {
-            case 'outertext': return $this->_[HDOM_INFO_OUTER] = $value;
+            case 'outertext': return $this->_[WPYELP_HDOM_INFO_OUTER] = $value;
             case 'innertext':
-                if (isset($this->_[HDOM_INFO_TEXT])) return $this->_[HDOM_INFO_TEXT] = $value;
-                return $this->_[HDOM_INFO_INNER] = $value;
+                if (isset($this->_[WPYELP_HDOM_INFO_TEXT])) return $this->_[WPYELP_HDOM_INFO_TEXT] = $value;
+                return $this->_[WPYELP_HDOM_INFO_INNER] = $value;
         }
         if (!isset($this->attr[$name])) {
-            $this->_[HDOM_INFO_SPACE][] = array(' ', '', '');
-            $this->_[HDOM_INFO_QUOTE][] = HDOM_QUOTE_DOUBLE;
+            $this->_[WPYELP_HDOM_INFO_SPACE][] = array(' ', '', '');
+            $this->_[WPYELP_HDOM_INFO_QUOTE][] = WPYELP_HDOM_QUOTE_DOUBLE;
         }
         $this->attr[$name] = $value;
     }
@@ -968,7 +968,7 @@ class simple_html_dom_node
  *
  * @package PlaceLocalInclude
  */
-class simple_html_dom
+class wpyelp_simple_html_dom
 {
     public $root = null;
     public $nodes = array();
@@ -990,8 +990,8 @@ class simple_html_dom
     // Note that this is referenced by a child node, and so it needs to be public for that node to see this information.
     public $_charset = '';
     public $_target_charset = '';
-    protected $default_br_text = "";
-    public $default_span_text = "";
+    protected $WPYELP_DEFAULT_br_text = "";
+    public $WPYELP_DEFAULT_span_text = "";
 
     // use isset instead of in_array, performance boost about 30%...
     protected $self_closing_tags = array('img'=>1, 'br'=>1, 'input'=>1, 'meta'=>1, 'link'=>1, 'hr'=>1, 'base'=>1, 'embed'=>1, 'spacer'=>1);
@@ -1012,7 +1012,7 @@ class simple_html_dom
 		'option'=>array('option'=>1),
     );
 
-    function __construct($str=null, $lowercase=true, $forceTagsClosed=true, $target_charset=DEFAULT_TARGET_CHARSET, $stripRN=true, $defaultBRText=DEFAULT_BR_TEXT, $defaultSpanText=DEFAULT_SPAN_TEXT)
+    function __construct($str=null, $lowercase=true, $forceTagsClosed=true, $target_charset=WPYELP_DEFAULT_TARGET_CHARSET, $stripRN=true, $defaultBRText=WPYELP_DEFAULT_BR_TEXT, $defaultSpanText=WPYELP_DEFAULT_SPAN_TEXT)
     {
         if ($str)
         {
@@ -1038,7 +1038,7 @@ class simple_html_dom
     }
 
     // load html from string
-    function load($str, $lowercase=true, $stripRN=true, $defaultBRText=DEFAULT_BR_TEXT, $defaultSpanText=DEFAULT_SPAN_TEXT)
+    function load($str, $lowercase=true, $stripRN=true, $defaultBRText=WPYELP_DEFAULT_BR_TEXT, $defaultSpanText=WPYELP_DEFAULT_SPAN_TEXT)
     {
         global $debugObject;
 
@@ -1066,7 +1066,7 @@ class simple_html_dom
         // parsing
         while ($this->parse());
         // end
-        $this->root->_[HDOM_INFO_END] = $this->cursor;
+        $this->root->_[WPYELP_HDOM_INFO_END] = $this->cursor;
         $this->parse_charset();
 
         // make load function chainable
@@ -1131,7 +1131,7 @@ class simple_html_dom
     }
 
     // prepare HTML data and init everything
-    protected function prepare($str, $lowercase=true, $stripRN=true, $defaultBRText=DEFAULT_BR_TEXT, $defaultSpanText=DEFAULT_SPAN_TEXT)
+    protected function prepare($str, $lowercase=true, $stripRN=true, $defaultBRText=WPYELP_DEFAULT_BR_TEXT, $defaultSpanText=WPYELP_DEFAULT_SPAN_TEXT)
     {
         $this->clear();
 
@@ -1155,12 +1155,12 @@ class simple_html_dom
         $this->noise = array();
         $this->nodes = array();
         $this->lowercase = $lowercase;
-        $this->default_br_text = $defaultBRText;
-        $this->default_span_text = $defaultSpanText;
-        $this->root = new simple_html_dom_node($this);
+        $this->WPYELP_DEFAULT_br_text = $defaultBRText;
+        $this->WPYELP_DEFAULT_span_text = $defaultSpanText;
+        $this->root = new wpyelp_simple_html_dom_node($this);
         $this->root->tag = 'root';
-        $this->root->_[HDOM_INFO_BEGIN] = -1;
-        $this->root->nodetype = HDOM_TYPE_ROOT;
+        $this->root->_[WPYELP_HDOM_INFO_BEGIN] = -1;
+        $this->root->nodetype = WPYELP_HDOM_TYPE_ROOT;
         $this->parent = $this->root;
         if ($this->size>0) $this->char = $this->doc[0];
     }
@@ -1174,9 +1174,9 @@ class simple_html_dom
         }
 
         // text
-        $node = new simple_html_dom_node($this);
+        $node = new wpyelp_simple_html_dom_node($this);
         ++$this->cursor;
-        $node->_[HDOM_INFO_TEXT] = $s;
+        $node->_[WPYELP_HDOM_INFO_TEXT] = $s;
         $this->link_nodes($node, false);
         return true;
     }
@@ -1259,7 +1259,7 @@ class simple_html_dom
     {
         if ($this->char!=='<')
         {
-            $this->root->_[HDOM_INFO_END] = $this->cursor;
+            $this->root->_[WPYELP_HDOM_INFO_END] = $this->cursor;
             return false;
         }
         $begin_tag_pos = $this->pos;
@@ -1285,7 +1285,7 @@ class simple_html_dom
             {
                 if (isset($this->optional_closing_tags[$parent_lower]) && isset($this->block_tags[$tag_lower]))
                 {
-                    $this->parent->_[HDOM_INFO_END] = 0;
+                    $this->parent->_[WPYELP_HDOM_INFO_END] = 0;
                     $org_parent = $this->parent;
 
                     while (($this->parent->parent) && strtolower($this->parent->tag)!==$tag_lower)
@@ -1294,13 +1294,13 @@ class simple_html_dom
                     if (strtolower($this->parent->tag)!==$tag_lower) {
                         $this->parent = $org_parent; // restore origonal parent
                         if ($this->parent->parent) $this->parent = $this->parent->parent;
-                        $this->parent->_[HDOM_INFO_END] = $this->cursor;
+                        $this->parent->_[WPYELP_HDOM_INFO_END] = $this->cursor;
                         return $this->as_text_node($tag);
                     }
                 }
                 else if (($this->parent->parent) && isset($this->block_tags[$tag_lower]))
                 {
-                    $this->parent->_[HDOM_INFO_END] = 0;
+                    $this->parent->_[WPYELP_HDOM_INFO_END] = 0;
                     $org_parent = $this->parent;
 
                     while (($this->parent->parent) && strtolower($this->parent->tag)!==$tag_lower)
@@ -1309,44 +1309,44 @@ class simple_html_dom
                     if (strtolower($this->parent->tag)!==$tag_lower)
                     {
                         $this->parent = $org_parent; // restore origonal parent
-                        $this->parent->_[HDOM_INFO_END] = $this->cursor;
+                        $this->parent->_[WPYELP_HDOM_INFO_END] = $this->cursor;
                         return $this->as_text_node($tag);
                     }
                 }
                 else if (($this->parent->parent) && strtolower($this->parent->parent->tag)===$tag_lower)
                 {
-                    $this->parent->_[HDOM_INFO_END] = 0;
+                    $this->parent->_[WPYELP_HDOM_INFO_END] = 0;
                     $this->parent = $this->parent->parent;
                 }
                 else
                     return $this->as_text_node($tag);
             }
 
-            $this->parent->_[HDOM_INFO_END] = $this->cursor;
+            $this->parent->_[WPYELP_HDOM_INFO_END] = $this->cursor;
             if ($this->parent->parent) $this->parent = $this->parent->parent;
 
             $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
             return true;
         }
 
-        $node = new simple_html_dom_node($this);
-        $node->_[HDOM_INFO_BEGIN] = $this->cursor;
+        $node = new wpyelp_simple_html_dom_node($this);
+        $node->_[WPYELP_HDOM_INFO_BEGIN] = $this->cursor;
         ++$this->cursor;
         $tag = $this->copy_until($this->token_slash);
         $node->tag_start = $begin_tag_pos;
 
         // doctype, cdata & comments...
         if (isset($tag[0]) && $tag[0]==='!') {
-            $node->_[HDOM_INFO_TEXT] = '<' . $tag . $this->copy_until_char('>');
+            $node->_[WPYELP_HDOM_INFO_TEXT] = '<' . $tag . $this->copy_until_char('>');
 
             if (isset($tag[2]) && $tag[1]==='-' && $tag[2]==='-') {
-                $node->nodetype = HDOM_TYPE_COMMENT;
+                $node->nodetype = WPYELP_HDOM_TYPE_COMMENT;
                 $node->tag = 'comment';
             } else {
-                $node->nodetype = HDOM_TYPE_UNKNOWN;
+                $node->nodetype = WPYELP_HDOM_TYPE_UNKNOWN;
                 $node->tag = 'unknown';
             }
-            if ($this->char==='>') $node->_[HDOM_INFO_TEXT].='>';
+            if ($this->char==='>') $node->_[WPYELP_HDOM_INFO_TEXT].='>';
             $this->link_nodes($node, true);
             $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
             return true;
@@ -1355,27 +1355,27 @@ class simple_html_dom
         // text
         if ($pos=strpos($tag, '<')!==false) {
             $tag = '<' . substr($tag, 0, -1);
-            $node->_[HDOM_INFO_TEXT] = $tag;
+            $node->_[WPYELP_HDOM_INFO_TEXT] = $tag;
             $this->link_nodes($node, false);
             $this->char = $this->doc[--$this->pos]; // prev
             return true;
         }
 
         if (!preg_match("/^[\w-:]+$/", $tag)) {
-            $node->_[HDOM_INFO_TEXT] = '<' . $tag . $this->copy_until('<>');
+            $node->_[WPYELP_HDOM_INFO_TEXT] = '<' . $tag . $this->copy_until('<>');
             if ($this->char==='<') {
                 $this->link_nodes($node, false);
                 return true;
             }
 
-            if ($this->char==='>') $node->_[HDOM_INFO_TEXT].='>';
+            if ($this->char==='>') $node->_[WPYELP_HDOM_INFO_TEXT].='>';
             $this->link_nodes($node, false);
             $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
             return true;
         }
 
         // begin tag
-        $node->nodetype = HDOM_TYPE_ELEMENT;
+        $node->nodetype = WPYELP_HDOM_TYPE_ELEMENT;
         $tag_lower = strtolower($tag);
         $node->tag = ($this->lowercase) ? $tag_lower : $tag;
 
@@ -1384,7 +1384,7 @@ class simple_html_dom
         {
             while (isset($this->optional_closing_tags[$tag_lower][strtolower($this->parent->tag)]))
             {
-                $this->parent->_[HDOM_INFO_END] = 0;
+                $this->parent->_[WPYELP_HDOM_INFO_END] = 0;
                 $this->parent = $this->parent->parent;
             }
             $node->parent = $this->parent;
@@ -1410,9 +1410,9 @@ class simple_html_dom
 
             // handle endless '<'
             if ($this->pos>=$this->size-1 && $this->char!=='>') {
-                $node->nodetype = HDOM_TYPE_TEXT;
-                $node->_[HDOM_INFO_END] = 0;
-                $node->_[HDOM_INFO_TEXT] = '<'.$tag . $space[0] . $name;
+                $node->nodetype = WPYELP_HDOM_TYPE_TEXT;
+                $node->_[WPYELP_HDOM_INFO_END] = 0;
+                $node->_[WPYELP_HDOM_INFO_TEXT] = '<'.$tag . $space[0] . $name;
                 $node->tag = 'text';
                 $this->link_nodes($node, false);
                 return true;
@@ -1420,11 +1420,11 @@ class simple_html_dom
 
             // handle mismatch '<'
             if ($this->doc[$this->pos-1]=='<') {
-                $node->nodetype = HDOM_TYPE_TEXT;
+                $node->nodetype = WPYELP_HDOM_TYPE_TEXT;
                 $node->tag = 'text';
                 $node->attr = array();
-                $node->_[HDOM_INFO_END] = 0;
-                $node->_[HDOM_INFO_TEXT] = substr($this->doc, $begin_tag_pos, $this->pos-$begin_tag_pos-1);
+                $node->_[WPYELP_HDOM_INFO_END] = 0;
+                $node->_[WPYELP_HDOM_INFO_TEXT] = substr($this->doc, $begin_tag_pos, $this->pos-$begin_tag_pos-1);
                 $this->pos -= 2;
                 $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
                 $this->link_nodes($node, false);
@@ -1441,11 +1441,11 @@ class simple_html_dom
                 }
                 else {
                     //no value attr: nowrap, checked selected...
-                    $node->_[HDOM_INFO_QUOTE][] = HDOM_QUOTE_NO;
+                    $node->_[WPYELP_HDOM_INFO_QUOTE][] = WPYELP_HDOM_QUOTE_NO;
                     $node->attr[$name] = true;
                     if ($this->char!='>') $this->char = $this->doc[--$this->pos]; // prev
                 }
-                $node->_[HDOM_INFO_SPACE][] = $space;
+                $node->_[WPYELP_HDOM_INFO_SPACE][] = $space;
                 $space = array($this->copy_skip($this->token_blank), '', '');
             }
             else
@@ -1453,13 +1453,13 @@ class simple_html_dom
         } while ($this->char!=='>' && $this->char!=='/');
 
         $this->link_nodes($node, true);
-        $node->_[HDOM_INFO_ENDSPACE] = $space[0];
+        $node->_[WPYELP_HDOM_INFO_ENDSPACE] = $space[0];
 
         // check self closing
         if ($this->copy_until_char_escape('>')==='/')
         {
-            $node->_[HDOM_INFO_ENDSPACE] .= '/';
-            $node->_[HDOM_INFO_END] = 0;
+            $node->_[WPYELP_HDOM_INFO_ENDSPACE] .= '/';
+            $node->_[WPYELP_HDOM_INFO_END] = 0;
         }
         else
         {
@@ -1473,7 +1473,7 @@ class simple_html_dom
         // since a br tag never has sub nodes, this works well.
         if ($node->tag == "br")
         {
-            $node->_[HDOM_INFO_INNER] = $this->default_br_text;
+            $node->_[WPYELP_HDOM_INFO_INNER] = $this->WPYELP_DEFAULT_br_text;
         }
 
         return true;
@@ -1492,19 +1492,19 @@ class simple_html_dom
         $space[2] = $this->copy_skip($this->token_blank);
         switch ($this->char) {
             case '"':
-                $node->_[HDOM_INFO_QUOTE][] = HDOM_QUOTE_DOUBLE;
+                $node->_[WPYELP_HDOM_INFO_QUOTE][] = WPYELP_HDOM_QUOTE_DOUBLE;
                 $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
                 $node->attr[$name] = $this->restore_noise($this->copy_until_char_escape('"'));
                 $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
                 break;
             case '\'':
-                $node->_[HDOM_INFO_QUOTE][] = HDOM_QUOTE_SINGLE;
+                $node->_[WPYELP_HDOM_INFO_QUOTE][] = WPYELP_HDOM_QUOTE_SINGLE;
                 $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
                 $node->attr[$name] = $this->restore_noise($this->copy_until_char_escape('\''));
                 $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
                 break;
             default:
-                $node->_[HDOM_INFO_QUOTE][] = HDOM_QUOTE_NO;
+                $node->_[WPYELP_HDOM_INFO_QUOTE][] = WPYELP_HDOM_QUOTE_NO;
                 $node->attr[$name] = $this->restore_noise($this->copy_until($this->token_attr));
         }
         // PaperG: Attributes should not have \r or \n in them, that counts as html whitespace.
@@ -1530,9 +1530,9 @@ class simple_html_dom
     // as a text node
     protected function as_text_node($tag)
     {
-        $node = new simple_html_dom_node($this);
+        $node = new wpyelp_simple_html_dom_node($this);
         ++$this->cursor;
-        $node->_[HDOM_INFO_TEXT] = '</' . $tag . '>';
+        $node->_[WPYELP_HDOM_INFO_TEXT] = '</' . $tag . '>';
         $this->link_nodes($node, false);
         $this->char = (++$this->pos<$this->size) ? $this->doc[$this->pos] : null; // next
         return true;

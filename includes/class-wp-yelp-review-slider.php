@@ -69,7 +69,7 @@ class WP_Yelp_Review {
 	public function __construct() {
 
 		$this->_token = 'wp-yelp-review-slider';
-		$this->version = '2.8';
+		$this->version = '2.9';
 		//using this for development
 		//$this->version = time();
 
@@ -129,6 +129,11 @@ class WP_Yelp_Review {
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wp-yelp-review-slider-admin.php';
+		
+		/**
+		 * The class responsible for parsing yelp and tripadvisor pages
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/wpyelp_simple_html_dom.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing

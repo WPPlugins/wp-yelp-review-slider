@@ -747,7 +747,7 @@ class WP_Yelp_Review_Admin {
 				$yelpurl[3] = $stripvariableurl.'?start=40&sort_by=date_desc';
 				$yelpurl[4] = $stripvariableurl.'?start=60&sort_by=date_desc';
 				
-				include_once('simple_html_dom.php');
+				//include_once('simple_html_dom.php');
 				//loop to grab pages
 				$reviews = [];
 				$n=1;
@@ -767,7 +767,8 @@ class WP_Yelp_Review_Admin {
 						break;
 					}
 					
-					$html = str_get_html($fileurlcontents);
+					//$html = str_get_html($fileurlcontents);
+					$html = wpyelp_str_get_html($fileurlcontents);
 					
 					//find yelp business name and add to db under pagename
 					$pagename = $html->find('.biz-page-title', 0)->plaintext;
