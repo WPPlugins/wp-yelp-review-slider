@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
 Tested up to: 4.9
-Stable tag: 2.9
+Stable tag: 3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,8 @@ Feature List:
 [Upgrade to Pro for More Features:](https://ljapps.com/wp-review-slider-pro/)
 
 * Customer support via email and a forum.
-* Download your Facebook Page and Google reviews as well.
+* Get email notifications when new low reviews are found.
+* Download your Facebook Page, Google, and TripAdvisor reviews as well.
 * Hide certain reviews from displaying.
 * Manually add reviews to your database.
 * Download all your reviews in CSV format to your computer.
@@ -41,7 +42,7 @@ Feature List:
 * Change the minimum rating of the reviews to display. Allows you to hide low rating reviews.
 * Use a minimum and maximum word count so you can hide short or long reviews.
 * Add a read more link to long reviews.
-* Only display reviews of a certain type (Facebook, Yelp, manually input).
+* Only display reviews of a certain type (Facebook, Yelp, Google, TripAdvisor, manually input).
 * Specify which Facebook page to display reviews from per a template.
 * Individually choose which reviews you want to display per a template.
 * Display a summary of your review ratings in a Google Search Result. You can automatically create the correct review snippet markup!

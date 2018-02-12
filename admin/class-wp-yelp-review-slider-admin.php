@@ -52,7 +52,7 @@ class WP_Yelp_Review_Admin {
 		$this->_token = $plugintoken;
 		//$this->version = $version;
 		//for testing==============
-		$this->version = time();
+		//$this->version = time();
 		//===================
 				
 
