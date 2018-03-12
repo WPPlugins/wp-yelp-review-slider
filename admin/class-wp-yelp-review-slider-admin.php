@@ -282,7 +282,7 @@ class WP_Yelp_Review_Admin {
 			<li> - They must contain a link to your Yelp business page and display the Yelp logo and review stars. We do handle this in our templates for you.</li>
 		</ul>
 		</br>
-		(The Pro Version allows you to grab reviews from up to 4 different businesses.)";
+		(The Pro Version allows you to grab reviews from up to 15 different businesses.)";
 	}
 	
 	//==== field cb =====
