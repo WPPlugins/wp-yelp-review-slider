@@ -810,6 +810,12 @@ class WP_Yelp_Review_Admin {
 							if($review->find('div.review-content', 0)){
 							$rtext = $review->find('div.review-content', 0)->find('p', 0)->plaintext;
 							}
+							//fix for read more tag js-content-toggleable hidden
+							if(strlen($rtext)<1){
+								if($review->find('div.js-expandable-comment', 0)){
+								$rtext = $review->find('div.review-content', 0)->find('div.js-expandable-comment', 0)->find('span.js-content-toggleable', 1)->plaintext;
+								}
+							}
 							if($rating>0){
 								$review_length = str_word_count($rtext);
 								$pos = strpos($userimage, 'default_avatars');
