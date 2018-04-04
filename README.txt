@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
 Tested up to: 4.9
-Stable tag: 3.2
+Stable tag: 3.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,19 +12,19 @@ Brand new plugin! Allows you to easily display your Yelp business reviews in you
 
 == Description ==
 
-A great way to increase SEO while building user confidence! You work hard for your 5 star Yelp reviews, now you can easily display them on your WordPress site!
+A great way to build user confidence and increase your page SEO! You work hard for your 5 star Yelp reviews, why not easily display them on your WordPress site? 
 
 Feature List:
 
-* Create a really cool slider. Sort of like an image slider, but with Yelp reviews.
-* Download and display your Yelp business page reviews.
-* Create multiple templates to use on your Posts, Pages, & Widget areas.
-* Display them using a shortcode, template function, or use our widget.
-* Template display options like: show/hide star rating, show/hide date, border radius, background and text colors.
-* Choose how many Yelp reviews to display per a row and even have multiple rows.
-* Sort them by date or show them randomly.
-* Use custom CSS if you like.
-* Hide the Yelp reviews with no text.
+* Easily create a slider from your Yelp reviews! Sort of like an image slider but with Yelp reviews!
+* Simple to enter the Yelp URL and click the download button to copy your reviews to your database.
+* You can create multiple templates to use all of over your site. They can be used in Posts, Pages, and Widgets!
+* They can also be added with a template function.
+* Control what reviews get displayed on which slider with options such as: show/hide star rating, show/hide date, change the border radius, modify the colors and background.
+* Create a grid of reviews buy changing how many to show per a row and even have mutliple rows of reviews!
+* Even more control of the display by using the custom CSS input box.
+* Display them by newest or randomly.
+* Even hide the no text reviews completely with the click of a button.
 
 
 
@@ -42,7 +42,8 @@ Feature List:
 * Change the minimum rating of the reviews to display. Allows you to hide low rating reviews.
 * Use a minimum and maximum word count so you can hide short or long reviews.
 * Add a read more link to long reviews.
-* Only display reviews of a certain type (Facebook, Yelp, Google, TripAdvisor, manually input).
+* More date display options (MM/DD/YYYY, DD/MM/YY, DD/MM/YYYY, YYYY-MM-DD, DD Mmm YYYY, Time Since)
+* Display reviews of a certain type or mix them all together on one slider (Facebook, Yelp, Google, TripAdvisor, manually input).
 * Specify which Facebook page to display reviews from per a template.
 * Individually choose which reviews you want to display per a template.
 * Display a summary of your review ratings in a Google Search Result. You can automatically create the correct review snippet markup!
@@ -70,6 +71,10 @@ We are always looking for features to add. Just post on the support forum or con
 5. Create as many templates as you like.
 
 == Changelog ==
+
+
+= 3.3 =
+* Small bug fix.
 
 = 3.2 =
 * Small bug fix.
