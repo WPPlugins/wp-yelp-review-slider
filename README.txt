@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
 Tested up to: 4.9
-Stable tag: 3.3
+Stable tag: 3.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,8 @@ Feature List:
 
 * Customer support via email and a forum.
 * Get email notifications when new low reviews are found.
+* Create a really cool summary badge of your reviews!
+* Front end submission form (coming soon).
 * Download your Facebook Page, Google, and TripAdvisor reviews as well.
 * Hide certain reviews from displaying.
 * Manually add reviews to your database.
@@ -41,10 +43,9 @@ Feature List:
 * Advanced slider controls like: Autoplay, slide animation direction, hide navigation arrows and dots, adjust slider height for each slide.
 * Change the minimum rating of the reviews to display. Allows you to hide low rating reviews.
 * Use a minimum and maximum word count so you can hide short or long reviews.
-* Add a read more link to long reviews.
+* Add a read more and read less link to long reviews.
 * More date display options (MM/DD/YYYY, DD/MM/YY, DD/MM/YYYY, YYYY-MM-DD, DD Mmm YYYY, Time Since)
 * Display reviews of a certain type or mix them all together on one slider (Facebook, Yelp, Google, TripAdvisor, manually input).
-* Specify which Facebook page to display reviews from per a template.
 * Individually choose which reviews you want to display per a template.
 * Display a summary of your review ratings in a Google Search Result. You can automatically create the correct review snippet markup!
 * Access to all new features we add in the future!
@@ -72,6 +73,8 @@ We are always looking for features to add. Just post on the support forum or con
 
 == Changelog ==
 
+= 3.4 =
+* Small bug fix.
 
 = 3.3 =
 * Small bug fix.
