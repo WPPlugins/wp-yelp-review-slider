@@ -276,9 +276,9 @@ class WP_Yelp_Review_Admin {
 	public function wpyelp_yelp_section_developers_cb($args)
 	{
 		//echos out at top of section
-		echo "<p>Use this page to download your Yelp business reviews (Pro Version allows for multiple Yelp businesses) and save them in your Wordpress database. They will show up on the Review List page once downloaded. There are a couple of rules that Yelp has for their reviews.</p>
+		echo "<p>Use this page to download your Yelp business reviews (Pro Version allows for multiple Yelp businesses) and save them in your Wordpress database. Please note that the plugin can only return recommended reviews. They will show up on the Review List page once downloaded. There are a couple of rules that Yelp has for their reviews.</p>
 		<ul>
-			<li> - Yelp reviews can only be cached for 24 hours. So your newest reviews (up to 80) will be automatically downloaded and updated every 24 hours. </li>
+			<li> - Yelp reviews can only be cached for 24 hours. So your newest reviews will be automatically downloaded and updated every 24 hours. </li>
 			<li> - They must contain a link to your Yelp business page and display the Yelp logo and review stars. We do handle this in our templates for you.</li>
 		</ul>
 		</br>
@@ -744,8 +744,8 @@ class WP_Yelp_Review_Admin {
 				$stripvariableurl = strtok($options['yelp_business_url'], '?');
 				$yelpurl[1] = $stripvariableurl.'?sort_by=date_desc';
 				$yelpurl[2] = $stripvariableurl.'?start=20&sort_by=date_desc';
-				$yelpurl[3] = $stripvariableurl.'?start=40&sort_by=date_desc';
-				$yelpurl[4] = $stripvariableurl.'?start=60&sort_by=date_desc';
+				//$yelpurl[3] = $stripvariableurl.'?start=40&sort_by=date_desc';
+				//$yelpurl[4] = $stripvariableurl.'?start=60&sort_by=date_desc';
 				
 				//include_once('simple_html_dom.php');
 				//loop to grab pages
