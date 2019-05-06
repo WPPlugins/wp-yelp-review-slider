@@ -31,9 +31,10 @@ include("tabmenu.php");
     list-style-type: circle;
     margin-left: 30px;
 ">
+	<li>Grab all your reviews using our new Review Funnels feature.</li>
 	<li>Customer support via email and a forum.</li>
 	<li>Front end submission form!</li>
-	<li>Download your Yelp, Facebook, TripAdvisor, and Google reviews as well!</li>
+	<li>Download your reviews from Yelp, Facebook, TripAdvisor, Google, and 50+ other sites as well!</li>
 	<li>Get email notifications when new low reviews are found.</li>
 	<li>Hide certain reviews from displaying.</li>
 	<li>Create floating Summary Badges and Review Badges, that can display a slide-out of reviews when clicked.</li>
