@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
 Tested up to: 5.2
-Stable tag: 4.5
+Stable tag: 4.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,8 @@ Feature List:
 
 [Upgrade to Pro for More Features:](https://ljapps.com/wp-review-slider-pro/)
 
+* Download all your reviews from multiple locations and social pages.
+* Super cool graphs and charts.
 * Customer support via email and a forum.
 * Get email notifications when new low reviews are found.
 * Create a really cool summary badge of your reviews!
@@ -73,6 +75,9 @@ We are always looking for features to add. Just post on the support forum or con
 5. Create as many templates as you like.
 
 == Changelog ==
+= 4.6 =
+* Small bug fix with PHP warning.
+
 = 4.5 =
 * Small bug fix,
 

@@ -882,8 +882,10 @@ class WP_Yelp_Review_Admin {
 					}
 				
 				//go ahead and delete first
-				if(count($reviews>0)){
-				$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
+				if (is_array($reviews)){
+					if(count($reviews>0)){
+					$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
+					}
 				}
 				
 				//add all new yelp reviews to db

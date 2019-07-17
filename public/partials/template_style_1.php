@@ -59,8 +59,11 @@ for ($x = 0; $x < count($rowarray); $x++) {
 			$reviewtext = nl2br($review->review_text);
 		}
 		//if read more is turned on then divide then add read more span links
+		if($currentform[0]->read_more_text==''){
+			$currentform[0]->read_more_text = 'read more';
+		}
 		if(	$currentform[0]->read_more=="yes"){
-			$readmorenum = intval($currentform[0]->read_more_num);
+			$readmorenum = 30;
 			$countwords = str_word_count($reviewtext);
 			
 			if($countwords>$readmorenum){
@@ -69,7 +72,7 @@ for ($x = 0; $x < count($rowarray); $x++) {
 				//slice the array in to two
 				$part1 = array_slice($pieces, 0, $readmorenum);
 				$part2 = array_slice($pieces, $readmorenum);
-				$reviewtext = implode(" ",$part1)."<a class='wprs_rd_more'>... read more</a><span class='wprs_rd_more_text' style='display:none;'> ".implode(" ",$part2)."</span>";
+				$reviewtext = implode(" ",$part1)."<a class='wprs_rd_more'>... ".$currentform[0]->read_more_text."</a><span class='wprs_rd_more_text' style='display:none;'> ".implode(" ",$part2)."</span>";
 			}
 		}
 
