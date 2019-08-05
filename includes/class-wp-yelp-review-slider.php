@@ -69,7 +69,7 @@ class WP_Yelp_Review {
 	public function __construct() {
 
 		$this->_token = 'wp-yelp-review-slider';
-		$this->version = '4.6';
+		$this->version = '4.7';
 		//using this for development
 		//$this->version = time();
 
@@ -310,6 +310,9 @@ class WP_Yelp_Review {
 		
 		//cron for refreshing yelp
 		$this->loader->add_action('wpyelp_daily_event', $plugin_admin, 'wpyelp_do_this_daily');
+		
+				//for displaying leave review admin notice
+		$this->loader->add_action( 'admin_notices', $plugin_admin, 'wprp_admin_notice__success' ); 
 
 		
 	}

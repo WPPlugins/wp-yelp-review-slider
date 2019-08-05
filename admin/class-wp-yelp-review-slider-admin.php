@@ -916,6 +916,68 @@ class WP_Yelp_Review_Admin {
 	
 	
 	}
+	
+	/**
+	 * displays message in admin if it's been longer than 30 days.
+	 * @access  public
+	 * @since   1.0.0
+	 * @return  void
+	 */
+	public function wprp_admin_notice__success () {
+
+		$activatedtime = get_option('wprev_activated_time_yelp');
+		//if this is an old install then use 23 days ago
+		if($activatedtime==''){
+			$activatedtime= time() - (86400*23);
+			update_option( 'wprev_activated_time_yelp', $activatedtime );
+		}
+		$thirtydaysago = time() - (86400*30);
+		
+		//check if an option was clicked on
+		if (isset($_GET['wprevpronotice'])) {
+		  $wprevpronotice = $_GET['wprevpronotice'];
+		} else {
+		  //Handle the case where there is no parameter
+		   $wprevpronotice = '';
+		}
+		if($wprevpronotice=='mlater_yelp'){		//hide the notice for another 30 days
+			update_option( 'wprev_notice_hide_yelp', 'later' );
+			$newtime = time() - (86400*21);
+			update_option( 'wprev_activated_time_yelp', $newtime );
+			$activatedtime = $newtime;
+			
+		} else if($wprevpronotice=='notagain_yelp'){		//hide the notice forever
+			update_option( 'wprev_notice_hide_yelp', 'never' );
+		}
+		
+		$wprev_notice_hide = get_option('wprev_notice_hide_yelp');
+
+		if($activatedtime<$thirtydaysago && $wprev_notice_hide!='never'){
+		
+			$urltrimmedtab = remove_query_arg( array('taction', 'tid', 'sortby', 'sortdir', 'opt') );
+			$urlmayberlater = esc_url( add_query_arg( 'wprevpronotice', 'mlater_yelp',$urltrimmedtab ) );
+			$urlnotagain = esc_url( add_query_arg( 'wprevpronotice', 'notagain_yelp',$urltrimmedtab ) );
+			
+			$temphtml = '<p>Hey, I noticed you\'ve been using my <b>WP Yelp Review Slider</b> plugin for a while now – that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? <br>
+			Thanks!<br>
+			~ Josh W.<br></p>
+			<ul>
+			<li><a href="https://wordpress.org/support/plugin/wp-yelp-review-slider/reviews/#new-post" target="_blank">Ok, you deserve it</a></li>
+			<li><a href="'.$urlmayberlater.'">Not right now, maybe later</a></li>
+			<li><a href="'.$urlnotagain.'">Don\'t remind me again</a></li>
+			</ul>
+			<p>P.S. If you\'ve been thinking about upgrading to the <a href="https://ljapps.com/wp-review-slider-pro/" target="_blank">Pro</a> version, here\'s a 10% off coupon code you can use! ->  <b>wprevpro10off</b></p>';
+			
+			?>
+			<div class="notice notice-info">
+				<div class="wprevpro_admin_notice" style="color: #007500;">
+				<?php _e( $temphtml, $this->_token ); ?>
+				</div>
+			</div>
+			<?php
+		}
+
+	}
     
 
 }

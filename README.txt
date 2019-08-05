@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
 Tested up to: 5.2
-Stable tag: 4.6
+Stable tag: 4.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,7 @@ Feature List:
 * Even more control of the display by using the custom CSS input box.
 * Display them by newest or randomly.
 * Even hide the no text reviews completely with the click of a button.
+* Add a read more link and even change the text of it.
 
 
 [Upgrade to Pro for More Features:](https://ljapps.com/wp-review-slider-pro/)
@@ -75,6 +76,9 @@ We are always looking for features to add. Just post on the support forum or con
 5. Create as many templates as you like.
 
 == Changelog ==
+= 4.7 =
+* Added read more settting for long reviews.
+
 = 4.6 =
 * Small bug fix with PHP warning.
 
