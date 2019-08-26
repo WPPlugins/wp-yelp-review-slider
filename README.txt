@@ -4,7 +4,7 @@ Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
 Tested up to: 5.2
-Stable tag: 4.7
+Stable tag: 4.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,7 +36,7 @@ Feature List:
 * Get email notifications when new low reviews are found.
 * Create a really cool summary badge of your reviews!
 * Front end submission form.
-* Download your reviews from 50+ sites like... Facebook, Google, TripAdvisor, WooCommerce, Zillow, etc...
+* Download your reviews from 65+ sites like... Facebook, Google, TripAdvisor, WooCommerce, Zillow, etc...
 * Create floating badges and reviews that will show a slideout of reviews on click!
 * Load More button to show more reviews.
 * Hide certain reviews from displaying.
@@ -76,6 +76,9 @@ We are always looking for features to add. Just post on the support forum or con
 5. Create as many templates as you like.
 
 == Changelog ==
+= 4.8 =
+* small admin notice change.
+
 = 4.7 =
 * Added read more settting for long reviews.
 

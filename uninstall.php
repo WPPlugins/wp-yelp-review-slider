@@ -35,6 +35,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 		$option2 = 'wpyelp_yelp_settings';
 		$option3 = 'widget_wpyelp_widget';
 		$option4 = 'wpyelp_options';
+		$option5 = 'wprev_notice_hide_yelp';
+		$option6 = 'wprev_activated_time_yelp';
 		
 	//================
 	//check for pro version, if yes then do not delete this stuff
@@ -52,6 +54,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 			delete_option( $option2 );
 			delete_option( $option3 );
 			delete_option( $option4 );
+			delete_option( $option5);
+			delete_option( $option6 );
 			
 			//delete review table in database
 			global $wpdb;
@@ -78,6 +82,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 				delete_option( $option2 );
 				delete_option( $option3 );
 				delete_option( $option4 );
+				delete_option( $option5);
+			delete_option( $option6 );
 				
 				$table_name = $wpdb->prefix . 'wpyelp_reviews';
 				
