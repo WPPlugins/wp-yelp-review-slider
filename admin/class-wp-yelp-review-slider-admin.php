@@ -767,17 +767,8 @@ class WP_Yelp_Review_Admin {
 						$this->errormsg = $errormsg;
 						break;
 					}
-					//$dir = plugin_dir_path( __FILE__ );
-					//$tempfilename = $dir.'tempfile.html';
-					//$tempsavefile = file_put_contents($tempfilename, $fileurlcontents);
-					
-					
-					//$dir = plugin_dir_path( __FILE__ );
-					//$tempfilename = $dir.'tempfile.html';
-					//$fileurlcontents=file_get_contents($tempfilename);
 					
 					//get the reviews json string
-					
 					$startpos = strpos($fileurlcontents, 'reviewFeedQueryProps');
 					$firstsubstring = substr($fileurlcontents,$startpos+22);
 					
@@ -788,32 +779,234 @@ class WP_Yelp_Review_Admin {
 
 //print_r($finalstringjson);
 
-//foreach ($finalstringjson['reviews'] as $review) {
-//    echo $review['rating']."<br>";
-//}
-//die();
-
 					$html = wpyelp_str_get_html($fileurlcontents);
+					
+					$pagename ='';
 
 					//find yelp business name and add to db under pagename
 					if($html->find('.heading--no-spacing__373c0__1PzQP', 0)){
-					$pagename = $html->find('.heading--no-spacing__373c0__1PzQP', 0)->plaintext;
+						$pagename = $html->find('.heading--no-spacing__373c0__1PzQP', 0)->plaintext;
+						$pagetype = 'new';
 					}
-					//$pagename = $html->find( "meta[property=og:title]", 0)->plaintext;
+					if($pagename==''){
+						$pagename = $html->find( "meta[property=og:title]", 0)->plaintext;
+						$pagetype = 'old';
+					}
+					if($pagename==''){
+						$pagename = $html->find('.biz-page-title', 0)->plaintext;
+						$pagetype = 'old';
+					}
+		
+					//this is different depending on which yelp page type
+					//===========================
+					if($pagetype=='old'){
+						$reviewsarray = $this->wpyelp_download_yelp_master_typeold($html,$pagename);
+						$reviewstemp = $reviewsarray['reviews'];
+						$reviews = array_merge($reviews, $reviewstemp);
+					} else if($pagetype=='new'){
+						$reviewsarray = $this->wpyelp_download_yelp_master_typenew($finalstringjson,$pagename);
+						$reviewstemp = $reviewsarray['reviews'];
+						$reviews = array_merge($reviews, $reviewstemp);
+					} else {
+						echo "Error: Page title now found. Please contact support".
+						die();
+					}
+					//================================
 					
-					//echo $pagename;
+					if($html->find('div.biz-main-info', 0)){
+						//find total number here and end break loop early if total number less than 50. review-count
+						$totalreviews = $html->find('div.biz-main-info', 0)->find('span.review-count', 0)->plaintext;
+						$totalreviews = intval($totalreviews);
+						if (($n*20) > $totalreviews) {
+										//break;
+								}
+					} else if($html->find('p[class=lemon--p__373c0__3Qnnj text__373c0__2pB8f text-color--mid__373c0__3G312 text-align--left__373c0__2pnx_ text-size--large__373c0__1568g]', 0)){
+						//find total number here and end break loop early if total number less than 50. review-count
+						$totalreviews = $html->find('p[class=lemon--p__373c0__3Qnnj text__373c0__2pB8f text-color--mid__373c0__3G312 text-align--left__373c0__2pnx_ text-size--large__373c0__1568g]', 0)->plaintext;
+						$totalreviews = intval($totalreviews);
+						if (($n*20) > $totalreviews) {
+										//break;
+								}
+					}
 					
+					//sleep for random 2 seconds
+					sleep(rand(1,3));
+					$n++;
+					
+					// clean up memory
+					if (!empty($html)) {
+						$html->clear();
+						unset($html);
+					}
+			
+					
+				}
+				 
 
+				// clean up memory
+				if (!empty($html)) {
+					$html->clear();
+					unset($html);
+				}
+				
+				//go ahead and delete first
+				if (is_array($reviews)){
+					if(count($reviews>0)){
+					$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
+					}
+				}
+				
+				//add all new yelp reviews to db
+				foreach ( $reviews as $stat ){
+					$insertnum = $wpdb->insert( $table_name, $stat );
+				}
+				//reviews added to db
+				if($insertnum){
+					$errormsg = $errormsg . ' Yelp reviews downloaded.';
+					$this->errormsg = $errormsg;
+				} else {
+					$errormsg = $errormsg . ' Error: Unable to find the reviews on this page. Please contact support.';
+					$this->errormsg = $errormsg;
+				}
+				
+				
+			  }
+			} else {
+				$errormsg = $errormsg . ' Please enter a valid URL.';
+				$this->errormsg = $errormsg;
+			}
+			
+			if($options['yelp_radio']=='no'){
+				$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
+				//cancel wp cron job
+			}
+			
+	}
+	
+	public function wpyelp_download_yelp_master_typeold($html,$pagename){
+		
+		// Find 20 reviews
+					$i = 1;
+					//print_r($html->find('div.review--with-sidebar'));
+					foreach ($html->find('div.review--with-sidebar') as $review) {
+							if ($i > 21) {
+									break;
+							}
+							$user_name='';
+							$userimage='';
+							$rating='';
+							$datesubmitted='';
+							$rtext='';
+							// Find user_name
+							if($review->find('a.user-display-name', 0)){
+								$user_name = $review->find('a.user-display-name', 0)->plaintext;
+							}
+							if($user_name ==''){
+							if($review->find('div.user-passport-info', 0)){
+								$user_name = $review->find('div.user-passport-info', 0)->find('a', 0)->plaintext;
+							}
+							}
+							
+							// Find userimage
+							if($review->find('img.photo-box-img', 0)){
+								$userimage = $review->find('img.photo-box-img', 0)->src;
+							}
+							if($userimage ==''){
+							if($review->find('img[class=lemon--img__373c0__3GQUb photo-box-img__373c0__O0tbt]', 0)){
+								$userimage = $review->find('img', 0)->src;
+							}
+							}
+							
+							// find rating
+							if($review->find('div.rating-large', 0)){
+								$rating = $review->find('div.rating-large', 0)->title;
+								$rating = intval($rating);
+							}
+							if($rating ==''){
+							if($review->find("div[class*=i-stars--regular-]", 0)){
+								$rating = $review->find("div[class*=i-stars--regular-]", 0)->{'title'};
+								$rating = intval($rating);
+							}
+							}
+							
+							// find date
+							if($review->find('span.rating-qualifier', 0)){
+								$datesubmitted = $review->find('span.rating-qualifier', 0)->plaintext;
+								$datesubmitted = str_replace(array("Updated", "review"), "", $datesubmitted);
+							}
+							if($datesubmitted ==''){
+							if($review->find('span[class=lemon--span__373c0__3997G text__373c0__2pB8f text-color--mid__373c0__3G312 text-align--left__373c0__2pnx_]', 0)){
+								$datesubmitted = $review->find('span[class=lemon--span__373c0__3997G text__373c0__2pB8f text-color--mid__373c0__3G312 text-align--left__373c0__2pnx_]', 0)->plaintext;
+							}
+							}
+							
+							// find text
+							if($review->find('div.review-content', 0)){
+							$rtext = $review->find('div.review-content', 0)->find('p', 0)->plaintext;
+							}
+							if($rtext ==''){
+							if($review->find('p.comment__373c0__3EKjH', 0)){
+							$rtext = $review->find('p.comment__373c0__3EKjH', 0)->plaintext;
+							}
+							}
+							//fix for read more tag js-content-toggleable hidden
+							if(strlen($rtext)<1){
+								if($review->find('div.js-expandable-comment', 0)){
+								$rtext = $review->find('div.review-content', 0)->find('div.js-expandable-comment', 0)->find('span.js-content-toggleable', 1)->plaintext;
+								}
+							}
+							if($rating>0){
+								$review_length = str_word_count($rtext);
+								$pos = strpos($userimage, 'default_avatars');
+								if ($pos === false) {
+									$userimage = str_replace("60s.jpg","120s.jpg",$userimage);
+								}
+								$timestamp = strtotime($datesubmitted);
+								$timestamp = date("Y-m-d H:i:s", $timestamp);
+								//check option to see if this one has been hidden
+								//pull array from options table of yelp hidden
+								$yelphidden = get_option( 'wpyelp_hidden_reviews' );
+								if(!$yelphidden){
+									$yelphiddenarray = array('');
+								} else {
+									$yelphiddenarray = json_decode($yelphidden,true);
+								}
+								$this_yelp_val = trim($user_name)."-".strtotime($datesubmitted)."-".$review_length."-Yelp-".$rating;
+								if (in_array($this_yelp_val, $yelphiddenarray)){
+									$hideme = 'yes';
+								} else {
+									$hideme = 'no';
+								}
+			
+								$reviews[] = [
+										'reviewer_name' => trim($user_name),
+										'pagename' => trim($pagename),
+										'userpic' => $userimage,
+										'rating' => $rating,
+										'created_time' => $timestamp,
+										'created_time_stamp' => strtotime($datesubmitted),
+										'review_text' => trim($rtext),
+										'hide' => $hideme,
+										'review_length' => $review_length,
+										'type' => 'Yelp'
+								];
+								$review_length ='';
+							}
+					 
+							$i++;
+					}
+					
+				$results['reviews'] = $reviews;
+				return $results;
+		
+		
+	}
+	
+	public function wpyelp_download_yelp_master_typenew($finalstringjson,$pagename){
+					
+					
 					// Find 20 reviews 
 					$i = 1;
-					//$allreviews='';
-					/*
-					if($html->find('div.review--with-sidebar')){
-						$allreviews=$html->find('div.review--with-sidebar');
-					} else if($html->find('div.sidebarActionsHoverTarget__373c0__2kfhE')){
-						$allreviews=$html->find('div.sidebarActionsHoverTarget__373c0__2kfhE');
-					}
-					*/
 
 					foreach ($finalstringjson['reviews'] as $review) {
 							if ($i > 21) {
@@ -825,79 +1018,21 @@ class WP_Yelp_Review_Admin {
 							$datesubmitted='';
 							$rtext='';
 							// Find user_name
-							/*
-							if($review->find('a.user-display-name', 0)){
-								$user_name = $review->find('a.user-display-name', 0)->plaintext;
-							}
-							if($review->find('div.user-passport-info', 0)){
-								$user_name = $review->find('div.user-passport-info', 0)->find('a', 0)->plaintext;
-							}
-							*/
 							$user_name = $review['user']['altText'];
-							
 
 							// Find userimage
-							/*
-							if($review->find('img.photo-box-img', 0)){
-								$userimage = $review->find('img.photo-box-img', 0)->src;
-							}
-							if($review->find('img[class=lemon--img__373c0__3GQUb photo-box-img__373c0__O0tbt]', 0)){
-								$userimage = $review->find('img', 0)->src;
-							}
-							*/
 							$userimage = $review['user']['src'];
-							
-							
+
 							// find rating
-							/*
-							if($review->find('div.rating-large', 0)){
-								$rating = $review->find('div.rating-large', 0)->title;
-								$rating = intval($rating);
-							}
-							if($review->find("div[class*=i-stars--regular-]", 0)){
-								$rating = $review->find("div[class*=i-stars--regular-]", 0)->{'aria-label'};
-								$rating = intval($rating);
-							}
-							*/
 							$rating = $review['rating'];
-							
+
 							// find date
-							/*
-							if($review->find('span.rating-qualifier', 0)){
-								$datesubmitted = $review->find('span.rating-qualifier', 0)->plaintext;
-								$datesubmitted = str_replace(array("Updated", "review"), "", $datesubmitted);
-							}
-							if($review->find('span[class=lemon--span__373c0__3997G text__373c0__2pB8f text-color--mid__373c0__3G312 text-align--left__373c0__2pnx_]', 0)){
-								$datesubmitted = $review->find('span[class=lemon--span__373c0__3997G text__373c0__2pB8f text-color--mid__373c0__3G312 text-align--left__373c0__2pnx_]', 0)->plaintext;
-							}
-							*/
 							$datesubmitted = $review['localizedDate'];
 							
 							// find text
-							/*
-							if($review->find('div.review-content', 0)){
-							$rtext = $review->find('div.review-content', 0)->find('p', 0)->plaintext;
-							}
-							if($review->find('p.comment__373c0__3EKjH', 0)){
-							$rtext = $review->find('p.comment__373c0__3EKjH', 0)->plaintext;
-							}
-							*/
-							$rtext = $review['comment']['text'];
+							$rtext = html_entity_decode($review['comment']['text']);
 							$lang = $review['comment']['language'];
-							
-					
-					
-					//print_r($rtext);
-					//die();
-							
-							//fix for read more tag js-content-toggleable hidden
-							/*
-							if(strlen($rtext)<1){
-								if($review->find('div.js-expandable-comment', 0)){
-								$rtext = $review->find('div.review-content', 0)->find('div.js-expandable-comment', 0)->find('span.js-content-toggleable', 1)->plaintext;
-								}
-							}
-							*/
+
 							if($rating>0){
 								$review_length = str_word_count($rtext);
 								$pos = strpos($userimage, 'default_avatars');
@@ -939,80 +1074,13 @@ class WP_Yelp_Review_Admin {
 							$i++;
 					}
 				
-					if($html->find('div.biz-main-info', 0)){
-						//find total number here and end break loop early if total number less than 50. review-count
-						$totalreviews = $html->find('div.biz-main-info', 0)->find('span.review-count', 0)->plaintext;
-						$totalreviews = intval($totalreviews);
-						if (($n*20) > $totalreviews) {
-										break;
-								}
-					} else if($html->find('p[class=lemon--p__373c0__3Qnnj text__373c0__2pB8f text-color--mid__373c0__3G312 text-align--left__373c0__2pnx_ text-size--large__373c0__1568g]', 0)){
-						//find total number here and end break loop early if total number less than 50. review-count
-						$totalreviews = $html->find('p[class=lemon--p__373c0__3Qnnj text__373c0__2pB8f text-color--mid__373c0__3G312 text-align--left__373c0__2pnx_ text-size--large__373c0__1568g]', 0)->plaintext;
-						$totalreviews = intval($totalreviews);
-						if (($n*20) > $totalreviews) {
-										break;
-								}
-					}
 					
-					//
-							
-							
-					//sleep for random 2 seconds
-					sleep(rand(1,3));
-					$n++;
+					//print_r($reviews);
 					
-					// clean up memory
-					if (!empty($html)) {
-						$html->clear();
-						unset($html);
-					}
-				}
-				 
+					$results['reviews'] = $reviews;
 
-					// clean up memory
-					if (!empty($html)) {
-						$html->clear();
-						unset($html);
-					}
-				
-				//go ahead and delete first
-				if (is_array($reviews)){
-					if(count($reviews>0)){
-					$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
-					}
-				}
-				
-				//add all new yelp reviews to db
-				foreach ( $reviews as $stat ){
-					$insertnum = $wpdb->insert( $table_name, $stat );
-				}
-				//reviews added to db
-				if($insertnum){
-					$errormsg = $errormsg . ' Yelp reviews downloaded.';
-					$this->errormsg = $errormsg;
-				} else {
-					$errormsg = $errormsg . ' Error: Unable to find the reviews on this page. Please contact support.';
-					$this->errormsg = $errormsg;
-				}
-				
-			  }
-			} else {
-				$errormsg = $errormsg . ' Please enter a valid URL.';
-				$this->errormsg = $errormsg;
-			}
-			
-			if($options['yelp_radio']=='no'){
-				$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
-				//cancel wp cron job
-			}
-			
-	//} else {
-	//		$errormsg = $errormsg . ' <p style="color: #A00;">fopen is not allowed on this host. Please ask your hosting provided to turn it on.</p>';
-	//		$this->errormsg = $errormsg;
-	//	}
-	
-	
+					return $results;
+
 	}
 	
 	/**
