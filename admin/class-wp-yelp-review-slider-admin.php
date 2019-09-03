@@ -781,6 +781,7 @@ class WP_Yelp_Review_Admin {
 
 					$html = wpyelp_str_get_html($fileurlcontents);
 					
+
 					$pagename ='';
 
 					//find yelp business name and add to db under pagename
@@ -796,11 +797,16 @@ class WP_Yelp_Review_Admin {
 						$pagename = $html->find('.biz-page-title', 0)->plaintext;
 						$pagetype = 'old';
 					}
+					
+					
 		
 					//this is different depending on which yelp page type
 					//===========================
 					if($pagetype=='old'){
 						$reviewsarray = $this->wpyelp_download_yelp_master_typeold($html,$pagename);
+						//print_r($reviewsarray);
+					//echo $pagetype;
+					//die();
 						$reviewstemp = $reviewsarray['reviews'];
 						$reviews = array_merge($reviews, $reviewstemp);
 					} else if($pagetype=='new'){
@@ -885,8 +891,12 @@ class WP_Yelp_Review_Admin {
 	
 	public function wpyelp_download_yelp_master_typeold($html,$pagename){
 		
+		//echo $html;
+		//die();
+		
 		// Find 20 reviews
 					$i = 1;
+					$reviews = [];
 					//print_r($html->find('div.review--with-sidebar'));
 					foreach ($html->find('div.review--with-sidebar') as $review) {
 							if ($i > 21) {
@@ -923,10 +933,10 @@ class WP_Yelp_Review_Admin {
 								$rating = intval($rating);
 							}
 							if($rating ==''){
-							if($review->find("div[class*=i-stars--regular-]", 0)){
-								$rating = $review->find("div[class*=i-stars--regular-]", 0)->{'title'};
-								$rating = intval($rating);
-							}
+								if($review->find("div[class*=i-stars--regular-]", 0)){
+									$rating = $review->find("div[class*=i-stars--regular-]", 0)->{'title'};
+									$rating = intval($rating);
+								}
 							}
 							
 							// find date
