@@ -772,12 +772,13 @@ class WP_Yelp_Review_Admin {
 					$startpos = strpos($fileurlcontents, 'reviewFeedQueryProps');
 					$firstsubstring = substr($fileurlcontents,$startpos+22);
 					
-					$endpos = strpos($firstsubstring, 'adCarouselBelowReviewProps');
-					$finalstring = substr($firstsubstring,0,$endpos-2);
+					$endpos = strpos($firstsubstring, ',"businessId"');
+					$finalstring = substr($firstsubstring,0,$endpos);
 					
 					$finalstringjson = json_decode($finalstring,TRUE);
 
 //print_r($finalstringjson);
+//die();
 
 					$html = wpyelp_str_get_html($fileurlcontents);
 					
@@ -798,6 +799,10 @@ class WP_Yelp_Review_Admin {
 						$pagetype = 'old';
 					}
 					
+					//echo $pagename;
+					//echo $pagetype;
+					
+					//die();
 					
 		
 					//this is different depending on which yelp page type
@@ -814,7 +819,7 @@ class WP_Yelp_Review_Admin {
 						$reviewstemp = $reviewsarray['reviews'];
 						$reviews = array_merge($reviews, $reviewstemp);
 					} else {
-						echo "Error: Page title now found. Please contact support".
+						echo "Error: Page title not found. Please contact support".
 						die();
 					}
 					//================================
