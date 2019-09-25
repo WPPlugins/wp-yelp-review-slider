@@ -816,6 +816,7 @@ class WP_Yelp_Review_Admin {
 						$reviews = array_merge($reviews, $reviewstemp);
 					} else if($pagetype=='new'){
 						$reviewsarray = $this->wpyelp_download_yelp_master_typenew($finalstringjson,$pagename);
+						//print_r($reviewsarray);
 						$reviewstemp = $reviewsarray['reviews'];
 						$reviews = array_merge($reviews, $reviewstemp);
 					} else {
@@ -862,7 +863,7 @@ class WP_Yelp_Review_Admin {
 				
 				//go ahead and delete first
 				if (is_array($reviews)){
-					if(count($reviews>0)){
+					if(count((array)$reviews)>0){
 					$wpdb->delete( $table_name, array( 'type' => 'Yelp' ) );
 					}
 				}
@@ -1019,7 +1020,7 @@ class WP_Yelp_Review_Admin {
 	
 	public function wpyelp_download_yelp_master_typenew($finalstringjson,$pagename){
 					
-					
+					$reviews = [];
 					// Find 20 reviews 
 					$i = 1;
 
