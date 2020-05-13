@@ -784,19 +784,35 @@ class WP_Yelp_Review_Admin {
 					
 
 					$pagename ='';
-
+					$pagetype = '';
 					//find yelp business name and add to db under pagename
-					if($html->find('.heading--no-spacing__373c0__1PzQP', 0)){
-						$pagename = $html->find('.heading--no-spacing__373c0__1PzQP', 0)->plaintext;
-						$pagetype = 'new';
-					}
-					if($pagename==''){
-						$pagename = $html->find( "meta[property=og:title]", 0)->plaintext;
-						$pagetype = 'old';
-					}
-					if($pagename==''){
+					if($html->find('.biz-page-title', 0)){
 						$pagename = $html->find('.biz-page-title', 0)->plaintext;
 						$pagetype = 'old';
+					}
+					//add check
+					if($pagename==''){
+						if($html->find('.biz-page-title', 1)){
+							$pagename = $html->find('.biz-page-title', 1)->plaintext;
+							$pagetype = 'old';
+						}
+					}
+					if($pagename==''){
+						if($html->find('.heading--no-spacing__373c0__1PzQP', 0)){
+						$pagename = $html->find('.heading--no-spacing__373c0__1PzQP', 0)->plaintext;
+						$pagetype = 'new';
+						}
+					}
+					if($pagename==''){
+					if($html->find('.lemon--h1__373c0__2ZHSL', 0)){
+						$pagename = $html->find('.lemon--h1__373c0__2ZHSL', 0)->plaintext;
+						$pagetype = 'new';
+					}
+					}
+					
+					if($pagename=='' || $pagename==' '){
+						echo esc_html__('Error: Can not find page name for this URL. Please contact us or use a Review Funnel to download the reviews.', 'wp-review-slider-pro').'<br>';
+						die();
 					}
 					
 					//echo $pagename;
@@ -818,7 +834,9 @@ class WP_Yelp_Review_Admin {
 						$reviewsarray = $this->wpyelp_download_yelp_master_typenew($finalstringjson,$pagename);
 						//print_r($reviewsarray);
 						$reviewstemp = $reviewsarray['reviews'];
+						if(is_array($reviewstemp) && count($reviewstemp)>0){
 						$reviews = array_merge($reviews, $reviewstemp);
+						}
 					} else {
 						echo "Error: Page title not found. Please contact support".
 						die();

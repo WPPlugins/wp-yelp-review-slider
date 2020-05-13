@@ -69,7 +69,7 @@ class WP_Yelp_Review {
 	public function __construct() {
 
 		$this->_token = 'wp-yelp-review-slider';
-		$this->version = '5.2';
+		$this->version = '5.3';
 		//using this for development
 		//$this->version = time();
 
@@ -299,8 +299,8 @@ class WP_Yelp_Review {
 		$this->loader->add_action( 'plugins_loaded', $plugin_admin, 'wpyelp_download_csv' ); 
 		
 		//add select shortcode list to post edit page
-		$this->loader->add_action( 'media_buttons', $plugin_admin, 'add_sc_select',11 ); 
-		$this->loader->add_action( 'admin_head', $plugin_admin, 'button_js' ); 
+		//$this->loader->add_action( 'media_buttons', $plugin_admin, 'add_sc_select',11 ); 
+		//$this->loader->add_action( 'admin_head', $plugin_admin, 'button_js' ); 
 		
 		//replaces insert into post text on media uploader when uploading reviewer avatar
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'wpyelp_media_text' );

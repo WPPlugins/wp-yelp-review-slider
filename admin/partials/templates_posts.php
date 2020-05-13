@@ -57,6 +57,7 @@
 	//form deleting and updating here---------------------------
 	if(isset($_GET['taction'])){
 		$tid = htmlentities($_GET['tid']);
+		$tid = intval($tid);
 		//for deleting
 		if($_GET['taction'] == "del" && $_GET['tid'] > 0){
 			//security
