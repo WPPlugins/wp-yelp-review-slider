@@ -768,6 +768,10 @@ class WP_Yelp_Review_Admin {
 						break;
 					}
 					
+					
+					//echo $fileurlcontents;
+					//die();
+					
 					//get the reviews json string
 					$startpos = strpos($fileurlcontents, 'reviewFeedQueryProps');
 					$firstsubstring = substr($fileurlcontents,$startpos+22);
@@ -779,12 +783,16 @@ class WP_Yelp_Review_Admin {
 
 //print_r($finalstringjson);
 //die();
-
-					$html = wpyelp_str_get_html($fileurlcontents);
+					//$html = wpyelp_str_get_html($fileurlcontents);
+					
+					//echo $html;
+					//die();
 					
 
 					$pagename ='';
-					$pagetype = '';
+					$pagetype = 'new';
+					
+					/*
 					//find yelp business name and add to db under pagename
 					if($html->find('.biz-page-title', 0)){
 						$pagename = $html->find('.biz-page-title', 0)->plaintext;
@@ -815,6 +823,8 @@ class WP_Yelp_Review_Admin {
 						die();
 					}
 					
+					*/
+					
 					//echo $pagename;
 					//echo $pagetype;
 					
@@ -842,7 +852,7 @@ class WP_Yelp_Review_Admin {
 						die();
 					}
 					//================================
-					
+					/*
 					if($html->find('div.biz-main-info', 0)){
 						//find total number here and end break loop early if total number less than 50. review-count
 						$totalreviews = $html->find('div.biz-main-info', 0)->find('span.review-count', 0)->plaintext;
@@ -858,7 +868,7 @@ class WP_Yelp_Review_Admin {
 										//break;
 								}
 					}
-					
+					*/
 					//sleep for random 2 seconds
 					sleep(rand(1,3));
 					$n++;
@@ -1051,6 +1061,11 @@ class WP_Yelp_Review_Admin {
 							$rating='';
 							$datesubmitted='';
 							$rtext='';
+							
+							//check pagename
+							if($pagename==''){
+								$pagename = $review['business']['name'];
+							}
 							// Find user_name
 							$user_name = $review['user']['altText'];
 
