@@ -727,7 +727,9 @@ class WP_Yelp_Review_Admin {
 	 * @return  void
 	 */	
 	public function wpyelp_download_yelp_master() {
-
+	ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);	
 		//make sure file get contents is turned on for this host
 		//if (ini_get('allow_url_fopen') == 1) {
 		$errormsg='';
@@ -775,6 +777,9 @@ class WP_Yelp_Review_Admin {
 					
 					//get the reviews json string
 					$startpos = strpos($fileurlcontents, 'reviewFeedQueryProps');
+					
+					//echo "startpos:".$startpos;
+					
 					$firstsubstring = substr($fileurlcontents,$startpos+22);
 					
 					$firstsubstring = html_entity_decode($firstsubstring);
@@ -783,7 +788,16 @@ class WP_Yelp_Review_Admin {
 					//die();
 					
 					//$endpos = strpos($firstsubstring, ',"businessId"');
-					$endpos = strpos($firstsubstring, ',"reviewLanguages":[');
+					$endpos = strpos($firstsubstring, ', "reviewLanguages":');
+					if(!$endpos){
+						$endpos = strpos($firstsubstring, ',"reviewLanguages":');
+					}
+					
+					if(!$endpos){
+						$errormsg = $errormsg . ' Unable to find reviews. Please contact support.';
+						$this->errormsg = $errormsg;
+					}
+					
 					
 					//echo $endpos;
 					//die();
