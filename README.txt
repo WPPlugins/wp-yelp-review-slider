@@ -3,8 +3,8 @@ Contributors: jgwhite33
 Donate link: http://ljapps.com/
 Tags: Yelp, reviews, slider, testimonials, yelp, facebook page reviews
 Requires at least: 3.0.1
-Tested up to: 5.5
-Stable tag: 5.7
+Tested up to: 5.6
+Stable tag: 5.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,9 @@ We are always looking for features to add. Just post on the support forum or con
 5. Create as many templates as you like.
 
 == Changelog ==
+= 5.8 =
+* fixed Yelp download again
+
 = 5.7 =
 * fixed Yelp download again
 

@@ -1223,6 +1223,74 @@ error_reporting(E_ALL);
 		}
 
 	}
+				/**
+	 * add dashboard widget to wordpress admin
+	 * @access  public
+	 * @since   5.9
+	 * @return  void
+	 */
+	public function wprevyelp_dashboard_widget() {
+		global $wp_meta_boxes;
+		//wp_add_dashboard_widget('custom_help_widget', 'Theme Support', 'custom_yelp_dashboard');
+		add_meta_box( 'id', 'WP TripAdvisor Review Slider Recent Reviews', array($this,'custom_yelp_dashboard'), 'dashboard', 'side', 'high' );
+	}
+	 
+	public function custom_yelp_dashboard() {
+		global $wpdb;
+		$reviews_table_name = $wpdb->prefix . 'wptripadvisor_reviews';
+		$tempquery = "select * from ".$reviews_table_name." ORDER by created_time_stamp Desc limit 4";
+		$reviewrows = $wpdb->get_results($tempquery);
+		$now = time(); // or your date as well
+		
+		echo '<style>
+			img.wprev_dash_avatar {float: left;margin-right: 8px;border-radius: 20px;}
+			.wprev_dash_stars {float: right;width: 100px;}
+			p.wprev_dash_text {margin-top: -6px;}
+			span.wprev_dash_timeago {font-size: 12px;font-style: italic;}
+			.wprev_dash_revdiv {min-height: 50px;}
+			</style>';
+		echo '<ul>';
+		foreach ( $reviewrows as $review ) 
+		{
+			$timesince = '';
+			if(strlen($review->review_text)>130){
+				$reviewtext = substr($review->review_text,0,130).'...';
+			} else {
+				$reviewtext = $review->review_text;
+			}
+			
+			$your_date = $review->created_time_stamp;
+			$datediff = $now - $your_date;
+			$daysago = round($datediff / (60 * 60 * 24));
+			if($daysago==1){
+				$daysagohtml = $daysago.' day ago';
+			} else {
+				$daysagohtml = $daysago.' days ago';
+			}
+			if($review->rating<1){
+				if($review->recommendation_type=='positive'){
+					$review->rating=5;
+				} else {
+					$review->rating=2;
+				}
+			}
+
+			$imgs_url = plugin_dir_url(__DIR__).'/public/partials/imgs/';
+			$starfile = 'yelp_stars_'.$review->rating.'.png';
+			$starhtml='<img src="'.$imgs_url."".$starfile.'" alt="'.$review->rating.' star rating" class="wprev_dash_stars">';
+			
+			$avatarhtml = '';
+			if(isset($review->userpic) && $review->userpic!=''){
+				$avatarhtml = '<img alt="" src="'.$review->userpic.'" class="wprev_dash_avatar" height="40" width="40">';
+			}
+			
+			echo '<li><div class="wprev_dash_revdiv">'.$avatarhtml.'<div class="wprev_dash_stars">'.$starhtml.'</div><h4 class="wprev_dash_name">'.$review->reviewer_name.' - <span class="wprev_dash_timeago">'.$daysagohtml.'</span></h4><p class="wprev_dash_text">'.$reviewtext.'</p></div></li>';
+			
+		}
+		echo '</ul>';
+		
+		echo '<div><a href="admin.php?page=wp_yelp-reviews">All Reviews</a> - <a href="https://ljapps.com/wp-review-slider-pro/" target="_blank">Go Pro For More Cool Features!</a></div>';
+	}
     
 
 }
