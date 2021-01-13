@@ -1232,12 +1232,12 @@ error_reporting(E_ALL);
 	public function wprevyelp_dashboard_widget() {
 		global $wp_meta_boxes;
 		//wp_add_dashboard_widget('custom_help_widget', 'Theme Support', 'custom_yelp_dashboard');
-		add_meta_box( 'id', 'WP TripAdvisor Review Slider Recent Reviews', array($this,'custom_yelp_dashboard'), 'dashboard', 'side', 'high' );
+		add_meta_box( 'id', 'WP Yelp Review Slider Recent Reviews', array($this,'custom_yelp_dashboard'), 'dashboard', 'side', 'high' );
 	}
 	 
 	public function custom_yelp_dashboard() {
 		global $wpdb;
-		$reviews_table_name = $wpdb->prefix . 'wptripadvisor_reviews';
+		$reviews_table_name = $wpdb->prefix . 'wpyelp_reviews';
 		$tempquery = "select * from ".$reviews_table_name." ORDER by created_time_stamp Desc limit 4";
 		$reviewrows = $wpdb->get_results($tempquery);
 		$now = time(); // or your date as well
