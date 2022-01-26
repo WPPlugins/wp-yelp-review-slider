@@ -727,6 +727,7 @@ class WP_Yelp_Review_Admin {
 	 * @return  void
 	 */	
 	public function wpyelp_download_yelp_master() {
+
 		//make sure file get contents is turned on for this host
 		//if (ini_get('allow_url_fopen') == 1) {
 		$errormsg='';
@@ -776,8 +777,23 @@ class WP_Yelp_Review_Admin {
 					$startpos = strpos($fileurlcontents, 'reviewFeedQueryProps');
 					$firstsubstring = substr($fileurlcontents,$startpos+22);
 					
-					$endpos = strpos($firstsubstring, ',"businessId"');
+					$firstsubstring = html_entity_decode($firstsubstring);
+					//$firstsubstring = htmlentities($firstsubstring);
+					//echo $firstsubstring;
+					//die();
+					
+					//$endpos = strpos($firstsubstring, ',"businessId"');
+					$endpos = strpos($firstsubstring, ',"reviewLanguages":[');
+					
+					//echo $endpos;
+					//die();
+					
 					$finalstring = substr($firstsubstring,0,$endpos);
+					$finalstring = htmlentities($finalstring).'}';
+					$finalstring = html_entity_decode($finalstring);
+					
+					//echo $finalstring;
+					//die();
 					
 					$finalstringjson = json_decode($finalstring,TRUE);
 
