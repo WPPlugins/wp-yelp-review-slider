@@ -113,7 +113,6 @@ class WP_Yelp_Review_Activator {
 			template_misc varchar(200) DEFAULT '' NOT NULL,
 			read_more varchar(3) DEFAULT '' NOT NULL,
 			read_more_num int(4) NOT NULL,
-			read_more_text varchar(50) DEFAULT '' NOT NULL,
 			facebook_icon varchar(3) DEFAULT '' NOT NULL,
 			UNIQUE KEY id (id)
 		) $charset_collate;";

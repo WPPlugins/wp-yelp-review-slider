@@ -44,8 +44,6 @@
 	$currenttemplate->sliderdelay ="";
 	$currenttemplate->sliderheight ="";
 	$currenttemplate->template_misc ="";
-	$currenttemplate->read_more ="";
-	$currenttemplate->read_more_text ="read more";
 	
 	//echo $this->_token;
 	//if token = wp-fb-reviews then using free version
@@ -57,7 +55,6 @@
 	//form deleting and updating here---------------------------
 	if(isset($_GET['taction'])){
 		$tid = htmlentities($_GET['tid']);
-		$tid = intval($tid);
 		//for deleting
 		if($_GET['taction'] == "del" && $_GET['tid'] > 0){
 			//security
@@ -97,9 +94,6 @@
 		
 		$createslider = htmlentities($_POST['wpyelp_t_createslider']);
 		$numslides = htmlentities($_POST['wpyelp_t_numslides']);
-		
-		$read_more = sanitize_text_field($_POST['wprevpro_t_read_more']);
-		$read_more_text = sanitize_text_field($_POST['wprevpro_t_read_more_text']);
 		
 
 		
@@ -167,9 +161,7 @@
 				'sliderdelay' => "$sliderdelay",
 				'sliderheight' => "$sliderheight",
 				'showreviewsbyid' => "$showreviewsbyid",
-				'template_misc' => "$templatemiscjson",
-				'read_more' => "$read_more",
-				'read_more_text' => "$read_more_text"
+				'template_misc' => "$templatemiscjson"
 				);
 			$format = array( 
 					'%s',
@@ -193,8 +185,6 @@
 					'%s',
 					'%s',
 					'%d',
-					'%s',
-					'%s',
 					'%s',
 					'%s'
 				); 
@@ -524,30 +514,6 @@ echo $dbmsg;
 					<?php _e('Allows you to create a slide show with your reviews.', 'wp-fb-reviews'); ?></p>
 				</td>
 			</tr>
-			<?php
-			if(!isset($currenttemplate->read_more)){
-				$currenttemplate->read_more='';
-				$currenttemplate->read_more_text='';
-			}
-			
-			?>
-			<tr class="wprevpro_row">
-				<th scope="row">
-					<?php _e('Add Read More Link:', 'wp-review-slider-pro'); ?>
-				</th>
-				<td><div class="divtemplatestyles">
-					<label for="wprevpro_t_read_more"><?php _e('', 'wp-review-slider-pro'); ?></label>
-					<select name="wprevpro_t_read_more" id="wprevpro_t_read_more" class="mt2">
-						<option value="no" <?php if($currenttemplate->read_more=='no' || $currenttemplate->read_more==''){echo "selected";} ?>>No</option>
-						<option value="yes" <?php if($currenttemplate->read_more=='yes'){echo "selected";} ?>>Yes</option>
-					</select>
-					<label for="wprevpro_t_read_more_text">&nbsp;&nbsp;<?php _e('Read More Text:', 'wp-review-slider-pro'); ?></label>
-					<input id="wprevpro_t_read_more_text" type="text" name="wprevpro_t_read_more_text" placeholder="read more" value="<?php if($currenttemplate->read_more_text!=''){echo $currenttemplate->read_more_text;} else {echo "read more";}?>" style="width: 6em">
-					</div>
-					<p class="description">
-					<?php _e('Allows you to cut off long reviews and add a read more link that will show the rest of the review when clicked.', 'wp-review-slider-pro'); ?></p>
-				</td>
-			</tr>
 
 			<tr>
 				<td class="notice updated " colspan="2" style="border-left: 4px solid #d6d6d6;">
@@ -567,7 +533,7 @@ echo $dbmsg;
 	<a id="wpyelp_addnewtemplate_cancel" class="button button-secondary"><?php _e('Cancel', 'wp-fb-reviews'); ?></a>
 	</form>
 </div>
-<div class=""><p>Do you like this plugin? If so please take a moment to leave us a review <a href="https://wordpress.org/plugins/wp-yelp-review-slider/" target="blank">here!</a> If it's missing something then please contact us <a href="http://ljapps.com/contact/" target="blank">here</a>. Thanks!</p></div>
+
 	<div id="popup_review_list" class="popup-wrapper wpyelp_hide">
 	  <div class="popup-content">
 		<div class="popup-title">

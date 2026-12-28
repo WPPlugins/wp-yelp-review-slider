@@ -69,7 +69,7 @@ class WP_Yelp_Review {
 	public function __construct() {
 
 		$this->_token = 'wp-yelp-review-slider';
-		$this->version = '5.9';
+		$this->version = '1.0';
 		//using this for development
 		//$this->version = time();
 
@@ -78,99 +78,12 @@ class WP_Yelp_Review {
 		
 		if (is_admin()) {
 			$this->define_admin_hooks();
-			//update db if not at latest
-			$this->_updatedb_version_number();
 		}
 		$this->define_public_hooks();
 		//save version number to db
 		$this->_log_version_number();
 
 	}
-	
-	
-		/**
-	 * Update DB if not at latest
-	 * @access  public
-	 * @since   1.0.0
-	 * @return  void
-	 */
-	private function _updatedb_version_number () {
-		$current_version = get_option($this->_token . '_current_db_version', 0);
-		
-		if($current_version!=$this->version){
-			
-					//create table in database
-		global $wpdb;
-		require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
-
-		$table_name = $wpdb->prefix . 'wpyelp_reviews';
-		
-		$charset_collate = $wpdb->get_charset_collate();
-
-		$sql = "CREATE TABLE $table_name (
-			id mediumint(9) NOT NULL AUTO_INCREMENT,
-			pageid varchar(50) DEFAULT '' NOT NULL,
-			pagename tinytext NOT NULL,
-			created_time datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
-			created_time_stamp int(12) NOT NULL,
-			reviewer_name tinytext NOT NULL,
-			reviewer_id varchar(50) DEFAULT '' NOT NULL,
-			rating int(2) NOT NULL,
-			review_text text NOT NULL,
-			hide varchar(3) DEFAULT '' NOT NULL,
-			review_length int(5) NOT NULL,
-			type varchar(12) DEFAULT '' NOT NULL,
-			userpic varchar(250) DEFAULT '' NOT NULL,
-			UNIQUE KEY id (id)
-		) $charset_collate;";
-		dbDelta( $sql );
-		
-		//create template posts table in dbDelta 
-		$table_name = $wpdb->prefix . 'wpyelp_post_templates';
-		
-		$sql_template = "CREATE TABLE $table_name (
-			id mediumint(9) NOT NULL AUTO_INCREMENT,
-			title varchar(200) DEFAULT '' NOT NULL,
-			template_type varchar(7) DEFAULT '' NOT NULL,
-			style int(2) NOT NULL,
-			created_time_stamp int(12) NOT NULL,
-			display_num int(2) NOT NULL,
-			display_num_rows int(3) NOT NULL,
-			display_order varchar(6) DEFAULT '' NOT NULL,
-			hide_no_text varchar(3) DEFAULT '' NOT NULL,
-			template_css text NOT NULL,
-			min_rating int(2) NOT NULL,
-			min_words int(4) NOT NULL,
-			max_words int(4) NOT NULL,
-			rtype varchar(25) DEFAULT '' NOT NULL,
-			rpage varchar(200) DEFAULT '' NOT NULL,
-			createslider varchar(3) DEFAULT '' NOT NULL,
-			numslides int(2) NOT NULL,
-			sliderautoplay varchar(3) DEFAULT '' NOT NULL,
-			sliderdirection varchar(12) DEFAULT '' NOT NULL,
-			sliderarrows varchar(3) DEFAULT '' NOT NULL,
-			sliderdots varchar(3) DEFAULT '' NOT NULL,
-			sliderdelay int(2) NOT NULL,
-			sliderheight varchar(3) DEFAULT '' NOT NULL,
-			showreviewsbyid varchar(600) DEFAULT '' NOT NULL,
-			template_misc varchar(200) DEFAULT '' NOT NULL,
-			read_more varchar(3) DEFAULT '' NOT NULL,
-			read_more_num int(4) NOT NULL,
-			read_more_text varchar(50) DEFAULT '' NOT NULL,
-			facebook_icon varchar(3) DEFAULT '' NOT NULL,
-			UNIQUE KEY id (id)
-		) $charset_collate;";
-		
-		dbDelta( $sql_template );
-			
-		}
-		
-		update_option( $this->_token . '_current_db_version', $this->version );
-		
-	}
-	
-	
-	
 	
 	/**
 	 * Log the plugin version number.
@@ -216,11 +129,6 @@ class WP_Yelp_Review {
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wp-yelp-review-slider-admin.php';
-		
-		/**
-		 * The class responsible for parsing yelp and tripadvisor pages
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/wpyelp_simple_html_dom.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing
@@ -299,8 +207,8 @@ class WP_Yelp_Review {
 		$this->loader->add_action( 'plugins_loaded', $plugin_admin, 'wpyelp_download_csv' ); 
 		
 		//add select shortcode list to post edit page
-		//$this->loader->add_action( 'media_buttons', $plugin_admin, 'add_sc_select',11 ); 
-		//$this->loader->add_action( 'admin_head', $plugin_admin, 'button_js' ); 
+		$this->loader->add_action( 'media_buttons', $plugin_admin, 'add_sc_select',11 ); 
+		$this->loader->add_action( 'admin_head', $plugin_admin, 'button_js' ); 
 		
 		//replaces insert into post text on media uploader when uploading reviewer avatar
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'wpyelp_media_text' );
@@ -310,12 +218,6 @@ class WP_Yelp_Review {
 		
 		//cron for refreshing yelp
 		$this->loader->add_action('wpyelp_daily_event', $plugin_admin, 'wpyelp_do_this_daily');
-		
-				//for displaying leave review admin notice
-		$this->loader->add_action( 'admin_notices', $plugin_admin, 'wprp_admin_notice__success' ); 
-		
-		//dashboard widget to show newest reviews
-		$this->loader->add_action( 'wp_dashboard_setup', $plugin_admin, 'wprevyelp_dashboard_widget' );
 
 		
 	}

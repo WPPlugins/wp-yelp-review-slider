@@ -16,7 +16,7 @@
  * Plugin Name: 	  WP Yelp Review Slider
  * Plugin URI:        http://ljapps.com/wp-yelp-review-slider/
  * Description:       Allows you to easily display your Yelp Business Page reviews in your Posts, Pages, and Widget areas.
- * Version:           5.9
+ * Version:           4.5
  * Author:            LJ Apps
  * Author URI:        http://ljapps.com/
  * License:           GPL-2.0+
@@ -35,10 +35,6 @@ if ( !defined( 'WPINC' ) ) {
  */
 function activate_WP_Yelp_Review( $networkwide )
 {
-	//save time activated
-	$newtime=time();
-	update_option( 'wprev_activated_time_yelp', $newtime );
-	
     require_once plugin_dir_path( __FILE__ ) . 'includes/class-wp-yelp-review-slider-activator.php';
     WP_Yelp_Review_Activator::activate_all( $networkwide );
 }
@@ -86,7 +82,7 @@ function wpyelp_do_this_daily() {
 
 		
 	require_once plugin_dir_path( __FILE__ ) . 'admin/class-wp-yelp-review-slider-admin.php';
-	$plugin_admin = new WP_Yelp_Review_Admin( 'wp-yelp-review-slider', '5.9' );
+	$plugin_admin = new WP_Yelp_Review_Admin( 'wp-yelp-review-slider', '4.5' );
 	$plugin_admin->wpyelp_download_yelp_master();
 	
 }

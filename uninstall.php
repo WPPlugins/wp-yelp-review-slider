@@ -35,18 +35,12 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 		$option2 = 'wpyelp_yelp_settings';
 		$option3 = 'widget_wpyelp_widget';
 		$option4 = 'wpyelp_options';
-		$option5 = 'wprev_notice_hide_yelp';
-		$option6 = 'wprev_activated_time_yelp';
 		
 	//================
 	//check for pro version, if yes then do not delete this stuff
-$filename = plugin_dir_path( __DIR__ ).'/wp-review-slider-pro-premium/wp-review-slider-pro.php';
-$filename2 = plugin_dir_path( __DIR__ ).'/wp-review-slider-pro/wp-review-slider-pro.php';
+	$filename = plugins_url( 'wp-review-slider-pro/wp-review-slider-pro.php', dirname(__FILE__) );
 
-	if ( is_plugin_active( 'wp-review-slider-pro-premium/wp-review-slider-pro.php' ) || file_exists($filename)) {
-		//pro version is installed and activated do not delete tables
-		
-	} else if ( is_plugin_active( 'wp-review-slider-pro/wp-review-slider-pro.php' ) || file_exists($filename2)) {
+	if ( is_plugin_active( 'wp-review-slider-pro/wp-review-slider-pro.php' ) ) {
 		//pro version is installed and activated do not delete tables
 		
 	} else {
@@ -58,8 +52,6 @@ $filename2 = plugin_dir_path( __DIR__ ).'/wp-review-slider-pro/wp-review-slider-
 			delete_option( $option2 );
 			delete_option( $option3 );
 			delete_option( $option4 );
-			delete_option( $option5);
-			delete_option( $option6 );
 			
 			//delete review table in database
 			global $wpdb;
@@ -86,8 +78,6 @@ $filename2 = plugin_dir_path( __DIR__ ).'/wp-review-slider-pro/wp-review-slider-
 				delete_option( $option2 );
 				delete_option( $option3 );
 				delete_option( $option4 );
-				delete_option( $option5);
-			delete_option( $option6 );
 				
 				$table_name = $wpdb->prefix . 'wpyelp_reviews';
 				

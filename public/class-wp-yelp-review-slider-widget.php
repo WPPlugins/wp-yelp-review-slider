@@ -15,7 +15,6 @@ class wpyelp_Widget extends WP_Widget {
   // Create the widget output.
   public function widget( $args, $instance ) {
     $templateid = apply_filters( 'widget_title', $instance[ 'template' ] );
-	$templateid = strip_tags($templateid);
 	$title = apply_filters( 'widget_title', $instance[ 'title' ] );
 		//db function variables
 	global $wpdb;
